@@ -1,0 +1,61 @@
+import 'dart:async';
+import 'dart:convert';
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+import '../../../core/constants/api_endpoints.dart';
+import '../../models/user_model.dart';
+
+// Khai báo storage toàn cục
+final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
+
+class AuthService {
+  final Dio _dio = Dio();
+
+  Future<User> login(String username, String password) async {
+    try {
+      final response = await _dio.post(
+        ApiEndpoints.login,
+        data: {'username': username, 'password': password},
+      );
+      print('Response data: ${response.data}');
+
+      try {
+        final userData = response.data['data'] ?? {};
+
+        final user = User.fromJson({
+          'accessToken': userData['token'] ?? '',
+          'refreshToken': userData['refreshToken'] ?? '',
+          'id': userData['id']?.toString() ?? '',
+          'username': userData['username'] ?? '',
+          'email': userData['email'] ?? '',
+          'firstName': userData['first_name'] ?? '',
+          'lastName': userData['last_name'] ?? '',
+          'gender': userData['role'] ?? '',
+          'image': userData['avatar_url'] ?? '',
+        });
+
+        // ✅ Lưu token vào storage
+        await _secureStorage.write(key: "accessToken", value: user.accessToken);
+        await _secureStorage.write(
+          key: "refreshToken",
+          value: user.refreshToken,
+        );
+        await _secureStorage.write(
+          key: "user",
+          value: jsonEncode(user.toJson()),
+        );
+
+        return user;
+      } catch (e) {
+        print('Lỗi khi xử lý dữ liệu phản hồi: $e');
+        print('Chi tiết response: ${response.data}');
+        rethrow;
+      }
+    } on DioException catch (e) {
+      throw Exception("Lỗi đăng nhập: ${e.message}");
+    } catch (e) {
+      throw Exception("Sai thông tin đăng nhập: ${e.toString()}");
+    }
+  }
+}

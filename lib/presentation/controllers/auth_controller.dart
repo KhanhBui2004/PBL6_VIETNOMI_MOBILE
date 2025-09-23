@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../data/services/auth_service.dart';
+import '../../data/services/auth/auth_service.dart';
 import '../../data/models/user_model.dart';
 
 class AuthController extends ChangeNotifier {

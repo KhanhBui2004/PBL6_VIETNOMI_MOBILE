@@ -1,0 +1,57 @@
+import 'dart:async';
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:pbl6_vietnomi_mobile/data/models/foodDetail_model.dart';
+
+import '../../../core/constants/api_endpoints.dart';
+
+class FoodDetailService {
+  final Dio _dio = Dio();
+  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
+
+  Future<Detail> getFoodDetail(String id) async {
+    try {
+      final token = await _secureStorage.read(key: "accessToken");
+
+      final response = await _dio.get(
+        "${ApiEndpoints.food}/$id",
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
+
+      print('Response data: ${response.data}');
+
+      try {
+        final data = response.data;
+
+        final foodDetail = Detail.fromJson({
+          'id': data['id'],
+          'dishName': data['dish_name'] ?? '',
+          'description': data['description'] ?? '',
+          'type': data['dish_type'] ?? '',
+          'servingSize': data['serving_size'] ?? '',
+          'cookingTime': data['cooking_time'] ?? '',
+          'ingredients': data['ingredients'] ?? '',
+          'cookingMethod': data['cooking_method'] ?? '',
+          'calo': data['calories'] ?? 0,
+          'fat': data['fat'] ?? 0,
+          'fiber': data['fiber'] ?? 0,
+          'sugar': data['sugar'] ?? 0,
+          'protein': data['protein'] ?? 0,
+          'imgUrl': data['image_link'] ?? '',
+          'createAt': data['createAt'] ?? '',
+          'updateAt': data['updateAt'] ?? '',
+          'deleteAt': data['deleteAt'] ?? '',
+        });
+
+        return foodDetail;
+      } catch (e) {
+        throw Exception("Lỗi khi lấy thông tin món ăn: ${response.statusCode}");
+      }
+    } on DioException catch (e) {
+      print("API error: ${e.response?.statusCode} - ${e.response?.data}");
+      throw Exception("Lỗi network: ${e.message}");
+    } catch (e) {
+      throw Exception("Lỗi không xác định: ${e.toString()}");
+    }
+  }
+}

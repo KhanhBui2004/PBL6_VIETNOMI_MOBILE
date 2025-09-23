@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/spash/spashScreen.dart';
 import 'package:provider/provider.dart';
 import 'presentation/controllers/auth_controller.dart';
 import 'presentation/routes/app_router.dart';
@@ -11,13 +12,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => AuthController()),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => AuthController())],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: AppStrings.appName,
-        initialRoute: AppRoutes.login,
+        home: const SplashScreen(),
         onGenerateRoute: AppRouter.generateRoute,
       ),
     );
