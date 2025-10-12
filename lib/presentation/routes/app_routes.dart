@@ -16,4 +16,6 @@ class AppRoutes {
   static const dessert = '/dessert';
   static const allfood = '/allfood';
   static const detail = '/detail';
+  static const camera_inference_screen = '/camera_inference_screen';
+  static const img_inference_screen = '/img_inference_screen';
 }

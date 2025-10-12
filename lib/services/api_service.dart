@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:http/http.dart' as http;
 import '../models/dish_model.dart';
 
@@ -34,6 +35,64 @@ class ApiService {
         },
         body: json.encode(detectedIngredients),
       ).timeout(const Duration(seconds: 10));
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        
+        // Parse foods_with_ingredients
+        final foodsWithIngredients = <DishModel>[];
+        if (data['foods_with_ingredients'] != null) {
+          for (var item in data['foods_with_ingredients']) {
+            foodsWithIngredients.add(_parseDishFromApi(item));
+          }
+        }
+
+        // Parse recommendation_foods
+        final recommendationFoods = <DishModel>[];
+        if (data['recommendation_foods'] != null) {
+          for (var item in data['recommendation_foods']) {
+            recommendationFoods.add(_parseDishFromApi(item));
+          }
+        }
+
+        return {
+          'foods_with_ingredients': foodsWithIngredients,
+          'recommendation_foods': recommendationFoods,
+        };
+      } else if (response.statusCode == 404) {
+        // Ném exception cụ thể cho 404 để giữ dữ liệu cũ
+        throw Exception('Resource not found (404)');
+      } else {
+        throw Exception('API call failed with status: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('Error calling API: $e');
+      // Rethrow exception để caller có thể xử lý cụ thể
+      rethrow;
+    }
+  }
+
+  /// Gọi API để lấy món ăn theo hình ảnh tương tự response = requests.post(f"{API_URL}/recommend_by_image", files=files, params=query_params, timeout=30)
+  static Future<Map<String, List<DishModel>>> getRecommendationsByImage({
+    required File imageFile,
+    required int userId,
+    int topK = 5,
+    double alpha = 0.5,
+  }) async {
+    try {
+      final uri = Uri.parse('$baseUrl/recommend_by_image').replace(
+        queryParameters: {
+          'user_id': userId.toString(),
+          'top_k': topK.toString(),
+          'alpha': alpha.toString(),
+        },
+      );
+
+      final request = http.MultipartRequest('POST', uri);
+      request.files.add(await http.MultipartFile.fromPath('image', imageFile.path));
+
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 30));
+      final response = await http.Response.fromStream(streamedResponse);
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);

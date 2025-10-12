@@ -150,8 +150,11 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
                                   ),
                                   title: const Text('Tải ảnh lên'),
                                   onTap: () {
-                                    // Navigator.pop(context);
-                                    // _pickImageFromGallery();
+                                    Navigator.pop(context);
+                                    Navigator.pushNamed(
+                                      context,
+                                      AppRoutes.img_inference_screen,
+                                    );
                                   },
                                 ),
                                 const Divider(height: 1),
@@ -162,8 +165,11 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
                                   ),
                                   title: const Text('Mở camera'),
                                   onTap: () {
-                                    // Navigator.pop(context);
-                                    // _pickImageFromCamera();
+                                    Navigator.pop(context);
+                                    Navigator.pushNamed(
+                                      context,
+                                      AppRoutes.camera_inference_screen,
+                                    );
                                   },
                                 ),
                               ],

@@ -9,6 +9,7 @@ import '../../services/model_manager.dart';
 import '../../services/dish_service.dart';
 import '../../services/api_service.dart';
 import '../widgets/dual_dish_list_widget.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/routes/app_routes.dart';
 
 
 class CameraInferenceScreen extends StatefulWidget {
@@ -229,6 +230,19 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
     final cameraHeight = screenHeight * 0.33; // 33% cho camera (1/3 màn hình)
 
     return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.home,
+              (route) => false,
+            );
+          },
+        ),
+      ),
+
       body: Column(
         children: [
           // Camera detection part (33% of screen - 1/3 màn hình)
