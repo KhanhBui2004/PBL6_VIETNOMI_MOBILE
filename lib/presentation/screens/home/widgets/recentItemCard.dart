@@ -23,16 +23,20 @@ class RecentItemCard extends StatelessWidget {
         SizedBox(width: 10),
         Expanded(
           child: Container(
-            height: 100,
+            // height: 100,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   _name,
                   style: Helper.getTheme(
                     context,
                   ).headlineLarge?.copyWith(color: AppColors.primary),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
+                const SizedBox(height: 4),
                 Row(
                   children: [
                     Text("Cafe"),
@@ -56,6 +60,7 @@ class RecentItemCard extends StatelessWidget {
                   children: [
                     Image.asset(
                       Helper.getAssetName("star_filled.png", "virtual"),
+                      height: 16,
                     ),
                     SizedBox(width: 5),
                     Text("4.9", style: TextStyle(color: AppColors.orange)),

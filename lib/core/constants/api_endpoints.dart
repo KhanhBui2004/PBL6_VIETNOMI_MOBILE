@@ -1,5 +1,5 @@
 class ApiEndpoints {
-  static const baseUrl = "http://localhost:5000";
+  static const baseUrl = "https://pbl6-vietnomi-be.onrender.com";
   static const login = "$baseUrl/auth/login";
   static const register = "$baseUrl/auth/register";
   static const ingredient = "$baseUrl/tag";
@@ -8,4 +8,7 @@ class ApiEndpoints {
   static const rsPW = "$baseUrl/auth/reset-password";
   static const refresh = "$baseUrl/refresh";
   static const verifyOTP = "$baseUrl/verify-otp";
+  static const rating = "$baseUrl/rating";
+  static const comment = "$baseUrl/comment";
+  static const profile = "$baseUrl/user";
 }

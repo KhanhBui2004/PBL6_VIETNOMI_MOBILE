@@ -58,4 +58,34 @@ class AuthService {
       throw Exception("Sai thông tin đăng nhập: ${e.toString()}");
     }
   }
+
+  Future<Map<String, dynamic>> patchProfile(
+    String firstName,
+    String lastName,
+    String username,
+    String password,
+    String email,
+    String avtUrl,
+  ) async {
+    try {
+      final token = _secureStorage.read(key: 'accessToken');
+      final response = await _dio.patch(
+        ApiEndpoints.profile,
+        data: {
+          'first_name': firstName,
+          'last_name': lastName,
+          'username': username,
+          'password': password,
+          'email': email,
+          'avatar_url': avtUrl,
+          'role': "USER",
+        },
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
+      final data = response.data;
+      return {'code': data['code'], 'message': data['message']};
+    } on DioException catch (e) {
+      throw Exception("Lỗi sửa thông tin tài khoản: ${e.message}");
+    }
+  }
 }

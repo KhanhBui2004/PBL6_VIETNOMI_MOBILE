@@ -10,7 +10,7 @@ import 'package:pbl6_vietnomi_mobile/presentation/screens/menu/dessert_screen.da
 import 'package:pbl6_vietnomi_mobile/presentation/screens/menu/menu_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/more/more_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/more/notification/notification_screen.dart';
-import 'package:pbl6_vietnomi_mobile/presentation/screens/offer/offer_screen.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/favorite/favorite_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/spash/spashScreen.dart';
 import '../screens/profile/profile_screen.dart';
 import '../screens/auth/login_screen.dart';

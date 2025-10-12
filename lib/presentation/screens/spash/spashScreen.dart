@@ -41,9 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             Align(
               alignment: Alignment.center,
-              child: Image.asset(
-                Helper.getAssetName("MealMonkeyLogo.png", "virtual"),
-              ),
+              child: Image.asset(Helper.getAssetName("vnfoods.png", "virtual")),
             ),
           ],
         ),

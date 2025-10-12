@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
 import 'package:pbl6_vietnomi_mobile/core/widgets/app_navbar.dart';
 
-import 'widgets/offerCard.dart';
+import 'widgets/favoriteCard.dart';
 
 class OfferScreen extends StatelessWidget {
   const OfferScreen({super.key});
@@ -25,54 +25,54 @@ class OfferScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Latest Offers",
+                            "My Favorite Foods",
                             style: Helper.getTheme(context).headlineMedium,
                           ),
-                          Image.asset(
-                            Helper.getAssetName("cart.png", "virtual"),
-                          ),
+                          // Image.asset(
+                          //   Helper.getAssetName("cart.png", "virtual"),
+                          // ),
                         ],
                       ),
                     ),
-                    SizedBox(height: 10),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                      child: Row(
-                        children: [Text("Find discounts, Offer special")],
-                      ),
-                    ),
+                    // SizedBox(height: 10),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                    //   child: Row(
+                    //     children: [Text("Find discounts, Offer special")],
+                    //   ),
+                    // ),
                     SizedBox(height: 40),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            height: 30,
-                            width: Helper.getScreenWidth(context) * 0.4,
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              child: Text("Check Offers"),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                    //   child: Row(
+                    //     children: [
+                    //       SizedBox(
+                    //         height: 30,
+                    //         width: Helper.getScreenWidth(context) * 0.4,
+                    //         child: ElevatedButton(
+                    //           onPressed: () {},
+                    //           child: Text("Check Offers"),
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
                     SizedBox(height: 30),
-                    OfferCard(
+                    Favoritecard(
                       image: Image.asset(
                         Helper.getAssetName("breakfast.jpg", "real"),
                         fit: BoxFit.cover,
                       ),
                       name: "Cafe de Noires",
                     ),
-                    OfferCard(
+                    Favoritecard(
                       image: Image.asset(
                         Helper.getAssetName("western2.jpg", "real"),
                         fit: BoxFit.cover,
                       ),
                       name: "Isso",
                     ),
-                    OfferCard(
+                    Favoritecard(
                       image: Image.asset(
                         Helper.getAssetName("coffee3.jpg", "real"),
                         fit: BoxFit.cover,

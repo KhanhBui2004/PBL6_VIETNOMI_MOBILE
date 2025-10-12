@@ -107,8 +107,10 @@ class _ViewAllFoodScreenState extends State<ViewAllFoodScreen> {
                           child: RecentItemCard(
                             name: food.dishName,
                             image: Image.network(
-                              food.imageLink,
+                              food.imageLink ?? "",
                               fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  const Icon(Icons.broken_image, size: 80),
                             ),
                           ),
                         ),

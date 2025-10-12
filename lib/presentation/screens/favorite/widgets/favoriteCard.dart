@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:pbl6_vietnomi_mobile/core/constants/app_colors.dart';
 import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
 
-class OfferCard extends StatelessWidget {
-  const OfferCard({super.key, required String name, required Image image})
+class Favoritecard extends StatelessWidget {
+  const Favoritecard({super.key, required String name, required Image image})
     : _image = image,
       _name = name;
-  //  super(key: key);
 
   final String _name;
   final Image _image;

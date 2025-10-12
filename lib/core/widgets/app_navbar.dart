@@ -3,6 +3,7 @@ import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
 import 'package:pbl6_vietnomi_mobile/core/widgets/NavBarItem.dart';
 import 'package:pbl6_vietnomi_mobile/core/constants/app_colors.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/routes/app_routes.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
   final bool home;
@@ -19,6 +20,22 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
     this.profile = false,
     this.more = false,
   }) : super(key: key);
+
+  //   final ImagePicker _picker = ImagePicker();
+
+  // Future<void> _pickImageFromGallery() async {
+  //   final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+  //   if (image != null) {
+  //     // xử lý ảnh ở đây
+  //   }
+  // }
+
+  // Future<void> _pickImageFromCamera() async {
+  //   final XFile? image = await _picker.pickImage(source: ImageSource.camera);
+  //   if (image != null) {
+  //     // xử lý ảnh ở đây
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -58,17 +75,17 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         NavBarItem(
-                          isActive: menu,
-                          label: 'Menu',
-                          icon: "more.png",
-                          activeIcon: "more_filled.png",
-                          routeName: AppRoutes.menu,
+                          isActive: home,
+                          label: 'Home',
+                          icon: "home.png",
+                          activeIcon: "home_filled.png",
+                          routeName: AppRoutes.home,
                         ),
                         NavBarItem(
                           isActive: offer,
-                          label: 'Offer',
-                          icon: "bag.png",
-                          activeIcon: "bag_filled.png",
+                          label: 'Favorite',
+                          icon: "fav.png",
+                          activeIcon: "fav_filled.png",
                           routeName: AppRoutes.offer,
                         ),
                         const SizedBox(width: 40),
@@ -95,12 +112,12 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
           ),
 
           Positioned(
-            top: 10, // đẩy FAB lên trên một chút
+            top: 10,
             left: 0,
             right: 0,
             child: Center(
               child: SizedBox(
-                width: 70, // to hơn mặc định 56
+                width: 70,
                 height: 70,
                 child: FloatingActionButton(
                   elevation: 4,
@@ -109,15 +126,56 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
                       : AppColors.orange,
                   shape: const CircleBorder(),
                   onPressed: () {
-                    if (!home) {
-                      Navigator.of(
-                        context,
-                      ).pushReplacementNamed(AppRoutes.home);
-                    }
+                    showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.white,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(20),
+                        ),
+                      ),
+                      builder: (BuildContext context) {
+                        return SafeArea(
+                          child: ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(20),
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                ListTile(
+                                  leading: const Icon(
+                                    Icons.photo_library,
+                                    color: Colors.orange,
+                                  ),
+                                  title: const Text('Tải ảnh lên'),
+                                  onTap: () {
+                                    // Navigator.pop(context);
+                                    // _pickImageFromGallery();
+                                  },
+                                ),
+                                const Divider(height: 1),
+                                ListTile(
+                                  leading: const Icon(
+                                    Icons.camera_alt,
+                                    color: Colors.orange,
+                                  ),
+                                  title: const Text('Mở camera'),
+                                  onTap: () {
+                                    // Navigator.pop(context);
+                                    // _pickImageFromCamera();
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    );
                   },
                   child: Image.asset(
-                    Helper.getAssetName("home_white.png", "virtual"),
-                    width: 40, // icon cũng tăng theo
+                    Helper.getAssetName("camera.png", "virtual"),
+                    width: 40,
                     height: 40,
                   ),
                 ),

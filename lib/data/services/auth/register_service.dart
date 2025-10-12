@@ -7,7 +7,7 @@ import '../../models/register_model.dart';
 class RegisterService {
   final Dio _dio = Dio();
 
-  Future<Register> signup(
+  Future<Map<String, dynamic>> signup(
     String firstName,
     String lastName,
     String username,
@@ -25,8 +25,8 @@ class RegisterService {
           'email': email,
         },
       );
-      final data = response.data['data'] ?? {};
-      return Register.fromJson(data);
+      final data = response.data;
+      return {'code': data['code'], 'message': data['message']};
     } on DioException catch (e) {
       throw Exception("Lỗi đăng ký tài khoản: ${e.message}");
     }

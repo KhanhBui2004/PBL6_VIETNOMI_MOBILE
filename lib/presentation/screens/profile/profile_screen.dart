@@ -6,6 +6,7 @@ import 'package:pbl6_vietnomi_mobile/core/constants/app_colors.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/user_model.dart';
 import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
 import 'package:pbl6_vietnomi_mobile/core/widgets/app_navbar.dart';
+import 'package:pbl6_vietnomi_mobile/data/services/auth/auth_service.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -19,6 +20,15 @@ final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
 class _ProfileScreenState extends State<ProfileScreen> {
   User? _user;
   bool _isLoading = true;
+
+  AuthService profile = new AuthService();
+
+  final TextEditingController _firstNameController = TextEditingController();
+  final TextEditingController _lastNameController = TextEditingController();
+  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _cfpasswordController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
 
   @override
   void initState() {
@@ -35,6 +45,53 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _isLoading = false;
       });
     } else {
+      setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _patchUser() async {
+    final username = _usernameController.text.trim();
+    final password = _passwordController.text.trim();
+    final cfpassword = _cfpasswordController.text.trim();
+    final firstName = _firstNameController.text.trim();
+    final lastName = _lastNameController.text.trim();
+    final email = _emailController.text.trim();
+    final avtUrl = "";
+
+    if (_passwordController.text != _cfpasswordController.text) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Xác nhận mật khẩu không khớp!")),
+      );
+      return;
+    }
+
+    if (email.isEmpty ||
+        !RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email)) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Email không hợp lệ!")));
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    try {
+      final response = await profile.patchProfile(
+        firstName,
+        lastName,
+        username,
+        password,
+        email,
+        avtUrl,
+      );
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Đăng ký thất bại: ${response['message']}")),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Đăng ký thất bại: $e")));
+    } finally {
       setState(() => _isLoading = false);
     }
   }
@@ -63,7 +120,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         "Profile",
                         style: Helper.getTheme(context).headlineMedium,
                       ),
-                      Image.asset(Helper.getAssetName("cart.png", "virtual")),
+                      // Image.asset(Helper.getAssetName("cart.png", "virtual")),
+                      SizedBox(width: 10),
                     ],
                   ),
                   SizedBox(height: 20),
@@ -73,7 +131,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Container(
                           height: 80,
                           width: 80,
-                          child: Image.network(user.image, fit: BoxFit.cover),
+                          child: user.image.isNotEmpty
+                              ? Image.network(user.image, fit: BoxFit.cover)
+                              : const Icon(
+                                  Icons.person,
+                                  color: Colors.grey,
+                                  size: 25,
+                                ),
                         ),
                         Positioned(
                           bottom: 0,
@@ -113,22 +177,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   SizedBox(height: 5),
                   Text("Sign Out"),
                   SizedBox(height: 40),
-                  CustomFormImput(label: "First Name", value: user.firstName),
+                  CustomFormImput(
+                    label: "First Name",
+                    value: user.firstName,
+                    controller: _firstNameController,
+                  ),
                   SizedBox(height: 20),
-                  CustomFormImput(label: "Last Name", value: user.lastName),
+                  CustomFormImput(
+                    label: "Last Name",
+                    value: user.lastName,
+                    controller: _lastNameController,
+                  ),
                   SizedBox(height: 20),
-                  CustomFormImput(label: "Email", value: user.email),
+                  CustomFormImput(
+                    label: "Username",
+                    value: user.username,
+                    controller: _usernameController,
+                  ),
+                  SizedBox(height: 20),
+                  CustomFormImput(
+                    label: "Email",
+                    value: user.email,
+                    controller: _emailController,
+                  ),
                   SizedBox(height: 20),
                   CustomFormImput(
                     label: "Password",
-                    value: "Emilia Clarke",
+                    value: "",
                     isPassword: true,
+                    controller: _passwordController,
                   ),
                   SizedBox(height: 20),
                   CustomFormImput(
                     label: "Confirm Password",
-                    value: "Emilia Clarke",
+                    value: "",
                     isPassword: true,
+                    controller: _cfpasswordController,
                   ),
                   SizedBox(height: 20),
                   SizedBox(
@@ -155,6 +239,7 @@ class CustomFormImput extends StatelessWidget {
     Key? key,
     required String label,
     required String value,
+    this.controller,
     bool isPassword = false,
   }) : _label = label,
        _value = value,
@@ -164,6 +249,7 @@ class CustomFormImput extends StatelessWidget {
   final String _label;
   final String _value;
   final bool _isPassword;
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
@@ -176,6 +262,7 @@ class CustomFormImput extends StatelessWidget {
         color: AppColors.placeholderBg,
       ),
       child: TextFormField(
+        controller: controller,
         decoration: InputDecoration(
           border: InputBorder.none,
           labelText: _label,

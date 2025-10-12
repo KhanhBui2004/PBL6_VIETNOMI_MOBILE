@@ -33,6 +33,8 @@ class NavBarItem extends StatelessWidget {
             isActive
                 ? Helper.getAssetName(activeIcon, "virtual")
                 : Helper.getAssetName(icon, "virtual"),
+            // width: 25,
+            // height: 25,
           ),
           Text(
             label,

@@ -1,11 +1,24 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pbl6_vietnomi_mobile/core/constants/app_colors.dart';
+import 'package:pbl6_vietnomi_mobile/data/models/comment_model.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/foodDetail_model.dart';
+import 'package:pbl6_vietnomi_mobile/data/models/user_model.dart';
+import 'package:pbl6_vietnomi_mobile/data/services/food/comment_service.dart';
 import 'package:pbl6_vietnomi_mobile/data/services/food/detail_service.dart';
+import 'package:pbl6_vietnomi_mobile/data/services/food/rating_service.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/home/widgets/buildPagination.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/home/widgets/commentItem.dart';
 import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
+
+final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
 
 class FoodDetailScreen extends StatefulWidget {
   final String foodId;
+  // final int userId;
 
   const FoodDetailScreen({super.key, required this.foodId});
 
@@ -15,13 +28,46 @@ class FoodDetailScreen extends StatefulWidget {
 
 class _FoodDetailScreenState extends State<FoodDetailScreen> {
   final FoodDetailService _foodDetailService = FoodDetailService();
+  final RatingService _ratingService = RatingService();
+  final CommentService _commentService = CommentService();
+
   Detail? _foodDetail;
-  bool _isLoading = true;
+  String? _userId;
+  bool _isUserLoading = true;
+  bool _isFoodLoading = true;
+  int? _userRating;
+  int? _rateId;
+  double? _averRating;
+  List<Comment> _comments = [];
+  int _currentPage = 1;
+  int _totalPages = 1;
+
+  final TextEditingController _commentController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
     _loadFoodDetail();
+    _loadUser();
+    _getRating();
+    _loadComments(page: 1);
+    _getAverRating();
+  }
+
+  Future<void> _loadUser() async {
+    final userJson = await _secureStorage.read(key: "user");
+    if (userJson != null) {
+      final user = User.fromJson(jsonDecode(userJson));
+      setState(() {
+        _userId = user.id;
+        _isUserLoading = false;
+      });
+    } else {
+      setState(() => _isUserLoading = false);
+    }
+
+    // 👉 gọi luôn sau khi có userId
+    await _getRating();
   }
 
   Future<void> _loadFoodDetail() async {
@@ -29,11 +75,145 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
       final detail = await _foodDetailService.getFoodDetail(widget.foodId);
       setState(() {
         _foodDetail = detail;
-        _isLoading = false;
+        _isFoodLoading = false;
       });
     } catch (e) {
       print("Error loading food detail: $e");
-      setState(() => _isLoading = false);
+      setState(() => _isFoodLoading = false);
+    }
+  }
+
+  Future<void> _submitRating(double rate) async {
+    if (_userId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Bạn cần đăng nhập để đánh giá")),
+      );
+      return;
+    }
+
+    try {
+      final result = await _ratingService.postRate(
+        int.parse(_userId!), // ép kiểu string -> int
+        int.parse(widget.foodId),
+        rate.toInt(), // API của bạn dùng int
+      );
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(result['message'] ?? "post rating thành công")),
+      );
+      await _getRating();
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Lỗi khi post rating: $e")));
+    }
+  }
+
+  Future<void> _getRating() async {
+    if (_userId == null) return;
+
+    try {
+      final result = await _ratingService.getRating(
+        int.parse(_userId!),
+        int.parse(widget.foodId),
+      );
+
+      setState(() {
+        _userRating = result['rating'] as int?;
+        _rateId = result['rateId'] as int?;
+      });
+    } catch (e) {
+      print("Error get Rating $e");
+    }
+  }
+
+  Future<void> _patchRating(double rate) async {
+    if (_userId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Bạn cần đăng nhập để đánh giá")),
+      );
+      return;
+    }
+
+    try {
+      final result = await _ratingService.patchRate(
+        int.parse(_userId!), // ép kiểu string -> int
+        int.parse(widget.foodId),
+        rate.toInt(),
+        _rateId!,
+        // API của bạn dùng int
+      );
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(result['message'] ?? "Cập nhật rating thành công"),
+        ),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Lỗi khi cập nhật rating: $e")));
+    }
+  }
+
+  Future<void> _getAverRating() async {
+    try {
+      final result = await _ratingService.getAverRating(
+        // int.parse(_userId!),
+        int.parse(widget.foodId),
+      );
+
+      setState(() {
+        _averRating = result;
+      });
+    } catch (e) {
+      print("Error get Rating $e");
+    }
+  }
+
+  Future<void> _addComment(String content) async {
+    if (_userId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Bạn cần đăng nhập để đánh giá")),
+      );
+      return;
+    }
+    try {
+      final result = await _commentService.postComment(
+        int.parse(_userId!), // ép kiểu string -> int
+        int.parse(widget.foodId),
+        content, // API của bạn dùng int
+      );
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(result['message'] ?? "Đánh giá thành công")),
+      );
+      _commentController.clear();
+
+      // 🔥 gọi lại API để refresh danh sách
+      await _loadComments(page: 1);
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Lỗi khi đánh giá: $e")));
+    }
+  }
+
+  Future<void> _loadComments({int page = 1}) async {
+    try {
+      final result = await _commentService.getFoodComment(
+        foodId: int.parse(widget.foodId),
+        page: page,
+        limit: 10,
+      );
+
+      setState(() {
+        _comments = result['comments'] as List<Comment>;
+        _totalPages = result['totalPages'] as int;
+        _currentPage = page;
+      });
+    } catch (e) {
+      print("Error loading comments: $e");
     }
   }
 
@@ -52,16 +232,15 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_isLoading) {
+    if (_isUserLoading && _isFoodLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    if (_foodDetail == null) {
-      return const Scaffold(body: Center(child: Text("Không tìm thấy món ăn")));
-    }
+    // if (_foodDetail == null) {
+    //   return const Scaffold(body: Center(child: Text("Không tìm thấy món ăn")));
+    // }
 
     final food = _foodDetail!;
-    print("test: ${food}");
 
     return Scaffold(
       body: Stack(
@@ -99,19 +278,13 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                               horizontal: 20.0,
                             ),
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 GestureDetector(
                                   onTap: () => Navigator.of(context).pop(),
                                   child: const Icon(
                                     Icons.arrow_back_ios_rounded,
                                     color: Colors.white,
-                                  ),
-                                ),
-                                Image.asset(
-                                  Helper.getAssetName(
-                                    "cart_white.png",
-                                    "virtual",
                                   ),
                                 ),
                               ],
@@ -145,7 +318,51 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                     ).textTheme.headlineMedium,
                                   ),
                                 ),
+                                const SizedBox(height: 6),
 
+                                // Rating
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      _averRating == null
+                                          ? "0"
+                                          : _averRating.toString(),
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppColors.orange,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    RatingBar.builder(
+                                      initialRating: (_userRating ?? 0)
+                                          .toDouble(),
+                                      minRating: 1,
+                                      direction: Axis.horizontal,
+                                      allowHalfRating: false,
+                                      itemCount: 5,
+                                      itemSize: 22,
+                                      itemBuilder: (context, _) => const Icon(
+                                        Icons.star,
+                                        color: Colors.amber,
+                                      ),
+                                      onRatingUpdate: (rating) async {
+                                        if (_userRating == null) {
+                                          await _submitRating(rating);
+                                          await _getRating();
+                                        } else {
+                                          await _patchRating(rating);
+                                        }
+                                        setState(() {
+                                          _userRating = rating
+                                              .toInt(); // cập nhật lại local
+                                          _getAverRating();
+                                        });
+                                      },
+                                    ),
+                                  ],
+                                ),
                                 const SizedBox(height: 10),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
@@ -287,6 +504,89 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                     vertical: 10,
                                   ),
                                   child: Text(food.cookingMethod),
+                                ),
+
+                                /// comments
+                                _buildSectionTitle("Comments"),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      // danh sách comment
+                                      if (_comments.isEmpty)
+                                        const Text("Chưa có bình luận")
+                                      else
+                                        ListView.builder(
+                                          shrinkWrap: true,
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          itemCount: _comments.length,
+                                          itemBuilder: (context, index) =>
+                                              CommentItemWidget(
+                                                comment: _comments[index],
+                                                currentUserId: _userId,
+                                              ),
+                                        ),
+                                      const SizedBox(height: 10),
+                                      if (_totalPages > 1)
+                                        PaginationWidget(
+                                          currentPage: _currentPage,
+                                          totalPages: _totalPages,
+                                          onPageChanged: (page) {
+                                            _loadComments(page: page);
+                                          },
+                                        ),
+                                      const SizedBox(height: 10),
+                                      // ô nhập comment
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: TextField(
+                                              controller: _commentController,
+                                              decoration: InputDecoration(
+                                                hintText: "Viết bình luận...",
+                                                border: OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(12),
+                                                ),
+                                                contentPadding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 12,
+                                                      vertical: 8,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                          IconButton(
+                                            icon: const Icon(
+                                              Icons.send,
+                                              color: AppColors.orange,
+                                            ),
+                                            onPressed: () async {
+                                              final content = _commentController
+                                                  .text
+                                                  .trim();
+                                              if (content.isEmpty) {
+                                                ScaffoldMessenger.of(
+                                                  context,
+                                                ).showSnackBar(
+                                                  const SnackBar(
+                                                    content: Text(
+                                                      "Vui lòng nhập bình luận",
+                                                    ),
+                                                  ),
+                                                );
+                                                return;
+                                              }
+                                              await _addComment(content);
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
                                 const SizedBox(height: 20),
                               ],

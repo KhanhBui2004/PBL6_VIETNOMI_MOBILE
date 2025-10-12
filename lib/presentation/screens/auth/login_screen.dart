@@ -102,58 +102,58 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Text("Forget your password?"),
                 ),
                 Spacer(flex: 2),
-                Text("or Login With"),
-                Spacer(),
-                SizedBox(
-                  height: 50,
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ButtonStyle(
-                      backgroundColor: MaterialStateProperty.all(
-                        Color(0xFF367FC0),
-                      ),
-                    ),
-                    onPressed: () {},
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset(Helper.getAssetName("fb.png", "virtual")),
-                        SizedBox(width: 30),
-                        Text(
-                          "Login with Facebook",
-                          style: TextStyle(color: AppColors.background),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Spacer(),
-                SizedBox(
-                  height: 50,
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ButtonStyle(
-                      backgroundColor: MaterialStateProperty.all(
-                        Color(0xFFDD4B39),
-                      ),
-                    ),
-                    onPressed: () {},
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset(
-                          Helper.getAssetName("google.png", "virtual"),
-                        ),
-                        SizedBox(width: 30),
-                        Text(
-                          "Login with Google",
-                          style: TextStyle(color: AppColors.background),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Spacer(flex: 4),
+                // Text("or Login With"),
+                // Spacer(),
+                // SizedBox(
+                //   height: 50,
+                //   width: double.infinity,
+                //   child: ElevatedButton(
+                //     style: ButtonStyle(
+                //       backgroundColor: MaterialStateProperty.all(
+                //         Color(0xFF367FC0),
+                //       ),
+                //     ),
+                //     onPressed: () {},
+                //     child: Row(
+                //       mainAxisAlignment: MainAxisAlignment.center,
+                //       children: [
+                //         Image.asset(Helper.getAssetName("fb.png", "virtual")),
+                //         SizedBox(width: 30),
+                //         Text(
+                //           "Login with Facebook",
+                //           style: TextStyle(color: AppColors.background),
+                //         ),
+                //       ],
+                //     ),
+                //   ),
+                // ),
+                // Spacer(),
+                // SizedBox(
+                //   height: 50,
+                //   width: double.infinity,
+                //   child: ElevatedButton(
+                //     style: ButtonStyle(
+                //       backgroundColor: MaterialStateProperty.all(
+                //         Color(0xFFDD4B39),
+                //       ),
+                //     ),
+                //     onPressed: () {},
+                //     child: Row(
+                //       mainAxisAlignment: MainAxisAlignment.center,
+                //       children: [
+                //         Image.asset(
+                //           Helper.getAssetName("google.png", "virtual"),
+                //         ),
+                //         SizedBox(width: 30),
+                //         Text(
+                //           "Login with Google",
+                //           style: TextStyle(color: AppColors.background),
+                //         ),
+                //       ],
+                //     ),
+                //   ),
+                // ),
+                // Spacer(flex: 4),
                 GestureDetector(
                   onTap: () {
                     Navigator.of(
