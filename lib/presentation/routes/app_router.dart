@@ -5,6 +5,8 @@ import 'package:pbl6_vietnomi_mobile/presentation/screens/auth/sentOTP_screen.da
 import 'package:pbl6_vietnomi_mobile/presentation/screens/auth/signup_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/home/foodDetail_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/home/viewAllFood_screen.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/camera_inference_screen.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/img_inference_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/intro/intro_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/menu/dessert_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/menu/menu_screen.dart';
@@ -56,6 +58,10 @@ class AppRouter {
       case AppRoutes.detail:
         final id = settings.arguments as String;
         return MaterialPageRoute(builder: (_) => FoodDetailScreen(foodId: id));
+      case AppRoutes.camera_inference_screen:
+        return MaterialPageRoute(builder: (_) => const CameraInferenceScreen());
+      case AppRoutes.img_inference_screen:
+        return MaterialPageRoute(builder: (_) => const ImgInferenceScreen());
       default:
         return MaterialPageRoute(
           builder: (_) =>

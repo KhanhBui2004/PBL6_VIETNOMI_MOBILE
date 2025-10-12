@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'presentation/controllers/auth_controller.dart';
 import 'presentation/routes/app_router.dart';
 import 'core/constants/app_strings.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/camera_inference_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
