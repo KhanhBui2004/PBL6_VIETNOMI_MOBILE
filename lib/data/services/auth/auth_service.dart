@@ -68,21 +68,32 @@ class AuthService {
     String avtUrl,
   ) async {
     try {
-      final token = _secureStorage.read(key: 'accessToken');
+      final token = await _secureStorage.read(key: 'accessToken');
+      final userJson = await _secureStorage.read(key: "user");
+      final int userId;
+      final user = User.fromJson(jsonDecode(userJson!));
+      userId = int.parse(user.id);
+
+      final datarq = {
+        'first_name': firstName,
+        'last_name': lastName,
+        'username': username,
+        'email': email,
+        'avatar_url': avtUrl,
+        'role': "USER",
+      };
+
+      // chỉ thêm password nếu người dùng nhập
+      if (password.isNotEmpty) {
+        datarq['password'] = password;
+      }
       final response = await _dio.patch(
-        ApiEndpoints.profile,
-        data: {
-          'first_name': firstName,
-          'last_name': lastName,
-          'username': username,
-          'password': password,
-          'email': email,
-          'avatar_url': avtUrl,
-          'role': "USER",
-        },
+        "${ApiEndpoints.profile}/$userId",
+        data: datarq,
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
       final data = response.data;
+
       return {'code': data['code'], 'message': data['message']};
     } on DioException catch (e) {
       throw Exception("Lỗi sửa thông tin tài khoản: ${e.message}");

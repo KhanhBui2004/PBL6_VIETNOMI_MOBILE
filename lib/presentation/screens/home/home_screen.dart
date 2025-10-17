@@ -14,7 +14,6 @@ import '../../../core/widgets/app_navbar.dart';
 import '../../../utils/helper.dart';
 import '../home/widgets/categoryCard.dart';
 import '../home/widgets/mostPopularCard.dart';
-import '../home/widgets/recentItemCard.dart';
 import 'widgets/foodHomeCard.dart';
 import 'allIncredients_screen.dart';
 
@@ -118,15 +117,21 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Hello ${_user?.firstName}!",
+                      "Chào ${_user?.firstName}!",
                       style: Helper.getTheme(context).headlineMedium,
                     ),
                     SizedBox(width: 10),
+                    IconButton(
+                      icon: const Icon(Icons.edit),
+                      color: Colors.blue,
+                      onPressed: () =>
+                          Navigator.of(context).pushNamed(AppRoutes.patchfood),
+                    ),
                   ],
                 ),
               ),
               const SizedBox(height: 20),
-              const SearchBar(title: "Search Food"),
+              const SearchBar(title: "Tìm kiếm"),
               const SizedBox(height: 20),
 
               // --- Category dynamic ---
@@ -144,7 +149,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 padding: const EdgeInsets.only(right: 10),
                                 child: CategoryCard(
                                   image: Image.network(
-                                    ingredient.imageUrl ?? "",
+                                    ingredient.imageUrl,
                                     fit: BoxFit.cover,
                                     width: 100,
                                     height: 100,
@@ -178,7 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ClipRRect(
                                         borderRadius: BorderRadius.circular(10),
                                         child: Image.network(
-                                          _ingredients[4].imageUrl ?? "",
+                                          _ingredients[4].imageUrl,
                                           fit: BoxFit.cover,
                                           width: 100,
                                           height: 100,
@@ -202,7 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
                                         child: const Center(
                                           child: Text(
-                                            "View All",
+                                            "Tất cả",
                                             style: TextStyle(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
@@ -227,14 +232,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Foods",
+                      "Món ăn",
                       style: Helper.getTheme(context).headlineMedium,
                     ),
                     TextButton(
                       onPressed: () {
                         Navigator.of(context).pushNamed(AppRoutes.allfood);
                       },
-                      child: const Text("View all"),
+                      child: const Text("Tất cả"),
                     ),
                   ],
                 ),
@@ -246,7 +251,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 Column(
                   children: _foods.take(3).map((food) {
                     return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 10,
+                        horizontal: 20,
+                      ),
                       child: InkWell(
                         onTap: () {
                           Navigator.pushNamed(
@@ -272,7 +280,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             return Foodhomecard(
                               name: food.dishName,
                               image: Image.network(
-                                food.imageLink ?? "",
+                                food.imageLink,
                                 fit: BoxFit.cover,
                                 loadingBuilder:
                                     (context, child, loadingProgress) {
@@ -308,10 +316,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "My foods",
+                      "Món ăn của tôi",
                       style: Helper.getTheme(context).headlineMedium,
                     ),
-                    TextButton(onPressed: () {}, child: const Text("View all")),
+                    TextButton(onPressed: () {}, child: const Text("Tất cả")),
                   ],
                 ),
               ),
@@ -347,57 +355,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-              // const SizedBox(height: 20),
-              // Padding(
-              //   padding: const EdgeInsets.symmetric(horizontal: 20),
-              //   child: Row(
-              //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              //     children: [
-              //       Text(
-              //         "Recent Items",
-              //         style: Helper.getTheme(context).headlineMedium,
-              //       ),
-              //       TextButton(onPressed: () {}, child: const Text("View all")),
-              //     ],
-              //   ),
-              // ),
-              // Container(
-              //   padding: const EdgeInsets.symmetric(horizontal: 20),
-              //   child: Column(
-              //     children: [
-              //       GestureDetector(
-              //         onTap: () {},
-              //         child: RecentItemCard(
-              //           image: Image.asset(
-              //             Helper.getAssetName("pizza3.jpg", "real"),
-              //             fit: BoxFit.cover,
-              //             errorBuilder: (context, error, stackTrace) =>
-              //                 const Icon(Icons.image, size: 100),
-              //           ),
-              //           name: "Mulberry Pizza by Josh",
-              //         ),
-              //       ),
-              //       RecentItemCard(
-              //         image: Image.asset(
-              //           Helper.getAssetName("coffee.jpg", "real"),
-              //           fit: BoxFit.cover,
-              //           errorBuilder: (context, error, stackTrace) =>
-              //               const Icon(Icons.image, size: 100),
-              //         ),
-              //         name: "Barita",
-              //       ),
-              //       RecentItemCard(
-              //         image: Image.asset(
-              //           Helper.getAssetName("pizza.jpg", "real"),
-              //           fit: BoxFit.cover,
-              //           errorBuilder: (context, error, stackTrace) =>
-              //               const Icon(Icons.image, size: 100),
-              //         ),
-              //         name: "Pizza Rush Hour",
-              //       ),
-              //     ],
-              //   ),
-              // ),
             ],
           ),
         ),

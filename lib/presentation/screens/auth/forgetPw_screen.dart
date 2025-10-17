@@ -18,12 +18,12 @@ class ForgetPwScreen extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  "Reset Password",
+                  "Quên mật khẩu",
                   style: Helper.getTheme(context).headlineSmall,
                 ),
                 Spacer(),
                 Text(
-                  "Please enter your email to recieve a link to create a new password via email",
+                  "Vui lòng nhập email tài khoản của bạn để nhận mã xác thực",
                   textAlign: TextAlign.center,
                 ),
                 Spacer(flex: 2),
@@ -38,7 +38,7 @@ class ForgetPwScreen extends StatelessWidget {
                         context,
                       ).pushReplacementNamed(AppRoutes.sendOTP);
                     },
-                    child: Text("Send"),
+                    child: Text("Gửi"),
                   ),
                 ),
               ],

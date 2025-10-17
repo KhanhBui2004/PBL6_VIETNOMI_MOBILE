@@ -43,6 +43,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
       setState(() {
         _user = user;
         _isLoading = false;
+        _firstNameController.text = user.firstName;
+        _lastNameController.text = user.lastName;
+        _usernameController.text = user.username;
+        _emailController.text = user.email;
       });
     } else {
       setState(() => _isLoading = false);
@@ -60,16 +64,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     if (_passwordController.text != _cfpasswordController.text) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Xác nhận mật khẩu không khớp!")),
+        const SnackBar(
+          content: Text("Xác nhận mật khẩu không khớp!"),
+          backgroundColor: Colors.redAccent,
+          behavior: SnackBarBehavior.floating,
+        ),
       );
       return;
     }
 
     if (email.isEmpty ||
         !RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email)) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Email không hợp lệ!")));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Email không hợp lệ!"),
+          backgroundColor: Colors.redAccent,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
       return;
     }
 
@@ -84,13 +96,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
         email,
         avtUrl,
       );
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Đăng ký thất bại: ${response['message']}")),
-      );
+
+      if (response['code'] == 200) {
+        final updatedUser = User(
+          id: _user!.id,
+          firstName: firstName,
+          lastName: lastName,
+          username: username,
+          email: email,
+          image: avtUrl ?? _user!.image,
+          accessToken: _user!.accessToken,
+          refreshToken: _user!.refreshToken,
+        );
+
+        // Cập nhật state
+        setState(() {
+          _user = updatedUser;
+        });
+
+        // ✅ Ghi lại vào SecureStorage
+        await _secureStorage.write(
+          key: "user",
+          value: jsonEncode(updatedUser.toJson()),
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              "Cập nhật profile thành công: ${response['message']}",
+            ),
+            backgroundColor: Colors.greenAccent,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
     } catch (e) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text("Đăng ký thất bại: $e")));
+      ).showSnackBar(SnackBar(content: Text("Sửa profile thất bại: $e")));
     } finally {
       setState(() => _isLoading = false);
     }
@@ -113,14 +156,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Column(
                 children: [
+                  const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Profile",
+                        "Thông tin",
                         style: Helper.getTheme(context).headlineMedium,
                       ),
-                      // Image.asset(Helper.getAssetName("cart.png", "virtual")),
                       SizedBox(width: 10),
                     ],
                   ),
@@ -162,55 +205,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       SizedBox(width: 5),
                       Text(
-                        "Edit Profile",
+                        "Sửa thông tin",
                         style: TextStyle(color: AppColors.orange),
                       ),
                     ],
                   ),
                   SizedBox(height: 10),
                   Text(
-                    "Hi there ${user.firstName}!",
+                    "Xin chào ${user.firstName}!",
                     style: Helper.getTheme(
                       context,
                     ).headlineLarge?.copyWith(color: AppColors.primary),
                   ),
-                  SizedBox(height: 5),
-                  Text("Sign Out"),
                   SizedBox(height: 40),
                   CustomFormImput(
-                    label: "First Name",
-                    value: user.firstName,
+                    label: "Tên",
                     controller: _firstNameController,
                   ),
                   SizedBox(height: 20),
-                  CustomFormImput(
-                    label: "Last Name",
-                    value: user.lastName,
-                    controller: _lastNameController,
-                  ),
+                  CustomFormImput(label: "Họ", controller: _lastNameController),
                   SizedBox(height: 20),
                   CustomFormImput(
-                    label: "Username",
-                    value: user.username,
+                    label: "Tên đăng nhập",
                     controller: _usernameController,
                   ),
                   SizedBox(height: 20),
-                  CustomFormImput(
-                    label: "Email",
-                    value: user.email,
-                    controller: _emailController,
-                  ),
+                  CustomFormImput(label: "Email", controller: _emailController),
                   SizedBox(height: 20),
                   CustomFormImput(
-                    label: "Password",
-                    value: "",
+                    label: "Mật khẩu",
                     isPassword: true,
                     controller: _passwordController,
                   ),
                   SizedBox(height: 20),
                   CustomFormImput(
-                    label: "Confirm Password",
-                    value: "",
+                    label: "Nhập lại mật khẩu",
                     isPassword: true,
                     controller: _cfpasswordController,
                   ),
@@ -219,8 +248,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     height: 50,
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text("Save"),
+                      onPressed: () => _patchUser(),
+                      child: Text("Lưu"),
                     ),
                   ),
                 ],
@@ -235,19 +264,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
 }
 
 class CustomFormImput extends StatelessWidget {
-  const CustomFormImput({
+  CustomFormImput({
     Key? key,
     required String label,
-    required String value,
+    // required String value,
     this.controller,
     bool isPassword = false,
   }) : _label = label,
-       _value = value,
+       //  _value = value,
        _isPassword = isPassword,
        super(key: key);
 
   final String _label;
-  final String _value;
+  // final String _value;
   final bool _isPassword;
   final TextEditingController? controller;
 
@@ -269,7 +298,7 @@ class CustomFormImput extends StatelessWidget {
           contentPadding: const EdgeInsets.only(top: 10, bottom: 10),
         ),
         obscureText: _isPassword,
-        initialValue: _value,
+        // initialValue: _value,
         style: TextStyle(fontSize: 14),
       ),
     );

@@ -3,12 +3,18 @@ import 'package:pbl6_vietnomi_mobile/core/constants/app_colors.dart';
 import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
 
 class Favoritecard extends StatelessWidget {
-  const Favoritecard({super.key, required String name, required Image image})
-    : _image = image,
-      _name = name;
+  const Favoritecard({
+    super.key,
+    required String name,
+    required Image image,
+    required double rating,
+  }) : _image = image,
+       _rating = rating,
+       _name = name;
 
   final String _name;
   final Image _image;
+  final double _rating;
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +44,10 @@ class Favoritecard extends StatelessWidget {
               children: [
                 Image.asset(Helper.getAssetName("star_filled.png", "virtual")),
                 SizedBox(width: 5),
-                Text("4.9", style: TextStyle(color: AppColors.orange)),
+                Text('$_rating', style: TextStyle(color: AppColors.orange)),
                 SizedBox(width: 5),
-                Text("(124 ratings) Cafe"),
-                SizedBox(width: 5),
+                // Text("(124 ratings) Cafe"),
+                // SizedBox(width: 5),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 5),
                   child: Text(

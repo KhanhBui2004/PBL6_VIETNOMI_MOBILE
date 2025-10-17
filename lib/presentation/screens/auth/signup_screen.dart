@@ -117,32 +117,32 @@ class _RegisterScreenState extends State<SignUpScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 30),
             child: Column(
               children: [
-                Text("Sign Up", style: Helper.getTheme(context).headlineSmall),
+                Text("Đăng ký", style: Helper.getTheme(context).headlineSmall),
                 Spacer(),
-                Text("Add your details to sign up"),
+                Text("Hãy điền đầy đủ các thông tin bên dưới"),
                 Spacer(),
                 CustomTextInput(
-                  hintText: "Firt Name",
+                  hintText: "Tên",
                   controller: _firstNameController,
                 ),
                 Spacer(),
                 CustomTextInput(
-                  hintText: "Last Name",
+                  hintText: "Họ",
                   controller: _lastNameController,
                 ),
                 Spacer(),
                 CustomTextInput(
-                  hintText: "Username",
+                  hintText: "Tên đăng nhập",
                   controller: _usernameController,
                 ),
                 Spacer(),
                 CustomTextInput(
-                  hintText: "Password",
+                  hintText: "Mật khẩu",
                   controller: _passwordController,
                 ),
                 Spacer(),
                 CustomTextInput(
-                  hintText: "Confirm Password",
+                  hintText: "Nhập lại mật khẩu",
                   controller: _cfpasswordController,
                 ),
                 Spacer(),
@@ -158,7 +158,7 @@ class _RegisterScreenState extends State<SignUpScreen> {
                     onPressed: () {
                       _handleSignup();
                     },
-                    child: Text("Sign Up"),
+                    child: Text("Đăng ký"),
                   ),
                 ),
                 Spacer(),
@@ -169,9 +169,9 @@ class _RegisterScreenState extends State<SignUpScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("Already have an Account?"),
+                      Text("Bạn đã có tài khoản?"),
                       Text(
-                        "Login",
+                        "Đăng nhập",
                         style: TextStyle(
                           color: AppColors.orange,
                           fontWeight: FontWeight.bold,

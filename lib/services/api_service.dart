@@ -4,8 +4,9 @@ import 'package:http/http.dart' as http;
 import '../models/dish_model.dart';
 
 class ApiService {
-  static const String baseUrl = 'https://df87dbff88d3.ngrok-free.app'; // Thay đổi URL này
-  
+  static const String baseUrl =
+      'https://604a26fe666d.ngrok-free.app'; // Thay đổi URL này
+
   /// Gọi API để lấy món ăn theo nguyên liệu được detect
   static Future<Map<String, List<DishModel>>> getRecommendationsByIngredients({
     required int userId,
@@ -20,25 +21,25 @@ class ApiService {
         'top_k': topK.toString(),
         'alpha': alpha.toString(),
       };
-      
-      final uri = Uri.parse('$baseUrl/recommend_by_ingredients').replace(
-        queryParameters: queryParams,
-      );
-      
+
+      final uri = Uri.parse(
+        '$baseUrl/recommend_by_ingredients',
+      ).replace(queryParameters: queryParams);
+
       print('API URL: $uri'); // Debug log
       print('Detected ingredients in body: $detectedIngredients'); // Debug log
 
-      final response = await http.post(
-        uri,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: json.encode(detectedIngredients),
-      ).timeout(const Duration(seconds: 10));
+      final response = await http
+          .post(
+            uri,
+            headers: {'Content-Type': 'application/json'},
+            body: json.encode(detectedIngredients),
+          )
+          .timeout(const Duration(seconds: 10));
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        
+
         // Parse foods_with_ingredients
         final foodsWithIngredients = <DishModel>[];
         if (data['foods_with_ingredients'] != null) {
@@ -73,7 +74,7 @@ class ApiService {
   }
 
   /// Gọi API để lấy món ăn theo hình ảnh tương tự response = requests.post(f"{API_URL}/recommend_by_image", files=files, params=query_params, timeout=30)
-  static Future<Map<String, List<DishModel>>> getRecommendationsByImage({
+  static Future<Map<String, List<dynamic>>> getRecommendationsByImage({
     required File imageFile,
     required int userId,
     int topK = 5,
@@ -89,14 +90,18 @@ class ApiService {
       );
 
       final request = http.MultipartRequest('POST', uri);
-      request.files.add(await http.MultipartFile.fromPath('image', imageFile.path));
+      request.files.add(
+        await http.MultipartFile.fromPath('file', imageFile.path),
+      );
 
-      final streamedResponse = await request.send().timeout(const Duration(seconds: 30));
+      final streamedResponse = await request.send().timeout(
+        const Duration(seconds: 30),
+      );
       final response = await http.Response.fromStream(streamedResponse);
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        
+
         // Parse foods_with_ingredients
         final foodsWithIngredients = <DishModel>[];
         if (data['foods_with_ingredients'] != null) {
@@ -113,7 +118,15 @@ class ApiService {
           }
         }
 
+        final detectionInfo = [];
+        if (data['detection_info'] != null) {
+          for (var item in data['detection_info']) {
+            detectionInfo.add(item['class_vi']);
+          }
+        }
+
         return {
+          'detection_info': detectionInfo,
           'foods_with_ingredients': foodsWithIngredients,
           'recommendation_foods': recommendationFoods,
         };
@@ -152,8 +165,6 @@ class ApiService {
       dishTags: json['dish_tags'] ?? '',
     );
   }
-
-
 
   /// Parse cooking time từ dynamic sang int
   static int _parseCookingTime(dynamic cookingTime) {

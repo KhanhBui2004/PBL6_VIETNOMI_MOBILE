@@ -44,7 +44,7 @@ class CommentItemWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isCurrentUser ? "You" : comment.username,
+                    isCurrentUser ? "Bạn" : comment.username,
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),

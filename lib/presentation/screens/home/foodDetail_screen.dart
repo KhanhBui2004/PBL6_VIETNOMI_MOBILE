@@ -219,7 +219,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
 
   Widget _buildSectionTitle(String title) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -232,13 +232,13 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_isUserLoading && _isFoodLoading) {
+    if (_isFoodLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    // if (_foodDetail == null) {
-    //   return const Scaffold(body: Center(child: Text("Không tìm thấy món ăn")));
-    // }
+    if (_foodDetail == null) {
+      return const Scaffold(body: Center(child: Text("Không tìm thấy món ăn")));
+    }
 
     final food = _foodDetail!;
 
@@ -367,14 +367,14 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 20,
-                                    vertical: 20,
+                                    vertical: 10,
                                   ),
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        "Nutrition Facts",
+                                        "Dinh dưỡng",
                                         style: Theme.of(context)
                                             .textTheme
                                             .titleLarge
@@ -408,14 +408,14 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            "Protein: ${food.protein} g",
+                                            "Chất đạm: ${food.protein} g",
                                             style: const TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.w500,
                                             ),
                                           ),
                                           Text(
-                                            "Fat: ${food.fat} g",
+                                            "Chất béo: ${food.fat} g",
                                             style: const TextStyle(
                                               fontSize: 16,
                                             ),
@@ -430,13 +430,13 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            "Fiber: ${food.fiber} g",
+                                            "Chất xơ: ${food.fiber} g",
                                             style: const TextStyle(
                                               fontSize: 16,
                                             ),
                                           ),
                                           Text(
-                                            "Sugar: ${food.sugar} g",
+                                            "Đường: ${food.sugar} g",
                                             style: const TextStyle(
                                               fontSize: 16,
                                             ),
@@ -447,10 +447,10 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                   ),
                                 ),
 
-                                const SizedBox(height: 20),
+                                const SizedBox(height: 5),
 
                                 /// type
-                                _buildSectionTitle("Type"),
+                                _buildSectionTitle("Loại"),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 20,
@@ -459,7 +459,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                 ),
 
                                 /// serving size
-                                _buildSectionTitle("Serving Size"),
+                                _buildSectionTitle("Khẩu phần"),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 20,
@@ -468,7 +468,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                 ),
 
                                 /// cooking time
-                                _buildSectionTitle("Cooking Time"),
+                                _buildSectionTitle("Thời gian nấu"),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 20,
@@ -477,7 +477,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                 ),
 
                                 /// mô tả
-                                _buildSectionTitle("Description"),
+                                _buildSectionTitle("Mô tả"),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 20,
@@ -487,7 +487,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                 ),
 
                                 /// nguyên liệu
-                                _buildSectionTitle("Ingredients"),
+                                _buildSectionTitle("Nguyên liệu"),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 20,
@@ -497,7 +497,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                 ),
 
                                 /// cooking method
-                                _buildSectionTitle("Cooking Method"),
+                                _buildSectionTitle("Công thức"),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 20,
@@ -507,7 +507,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                 ),
 
                                 /// comments
-                                _buildSectionTitle("Comments"),
+                                _buildSectionTitle("Bình luận"),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 20,

@@ -62,7 +62,7 @@ class _ViewAllIngredientScreenState extends State<AllIngredientsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("All Ingredients"),
+        title: const Text("Nguyên liệu"),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
@@ -77,7 +77,7 @@ class _ViewAllIngredientScreenState extends State<AllIngredientsScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             child: SearchBar(
-              title: "Search ingredient...",
+              title: "Tìm kiếm",
               onChanged: _onSearch,
               controller: _searchController,
             ),

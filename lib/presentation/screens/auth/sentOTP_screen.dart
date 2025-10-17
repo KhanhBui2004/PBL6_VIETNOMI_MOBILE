@@ -16,13 +16,13 @@ class SendOTPScreen extends StatelessWidget {
             children: [
               SizedBox(height: 20),
               Text(
-                'We have sent you an OTP to your Mobile',
+                'Chúng tôi đã gửi mã OTP về email của bạn',
                 style: Helper.getTheme(context).headlineSmall,
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 20),
               Text(
-                "Please check your mobile number 071*****12 continue to reset your password",
+                "Hãy xem email được gửi về máy bạn",
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 50),
@@ -38,16 +38,16 @@ class SendOTPScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.of(context).pushReplacementNamed(AppRoutes.newPw);
                   },
-                  child: Text("Next"),
+                  child: Text("Tiếp"),
                 ),
               ),
               SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text("Didn't Recieve? "),
+                  Text("Không nhận được OTP? "),
                   Text(
-                    "Click Here",
+                    "Nhấn vào đây",
                     style: TextStyle(
                       color: AppColors.orange,
                       fontWeight: FontWeight.bold,

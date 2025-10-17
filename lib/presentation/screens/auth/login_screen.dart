@@ -69,16 +69,19 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 30),
             child: Column(
               children: [
-                Text("Login", style: Helper.getTheme(context).headlineSmall),
+                Text(
+                  "Đăng nhập",
+                  style: Helper.getTheme(context).headlineSmall,
+                ),
                 const Spacer(),
                 CustomTextInput(
                   controller: _usernameController,
-                  hintText: "Username",
+                  hintText: "Tên đăng nhập",
                 ),
                 const Spacer(),
                 CustomTextInput(
                   controller: _passwordController,
-                  hintText: "Password",
+                  hintText: "Mật khẩu",
                   obscureText: true,
                 ),
                 const Spacer(),
@@ -89,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: _isLoading ? null : _handleLogin,
                     child: _isLoading
                         ? const CircularProgressIndicator(color: Colors.white)
-                        : const Text("Login"),
+                        : const Text("Đăng nhập"),
                   ),
                 ),
                 const Spacer(),
@@ -99,61 +102,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       context,
                     ).pushReplacementNamed(AppRoutes.forgetPw);
                   },
-                  child: Text("Forget your password?"),
+                  child: Text(
+                    "Quên mật khẩu?",
+                    style: TextStyle(color: AppColors.orange),
+                  ),
                 ),
                 Spacer(flex: 2),
-                // Text("or Login With"),
-                // Spacer(),
-                // SizedBox(
-                //   height: 50,
-                //   width: double.infinity,
-                //   child: ElevatedButton(
-                //     style: ButtonStyle(
-                //       backgroundColor: MaterialStateProperty.all(
-                //         Color(0xFF367FC0),
-                //       ),
-                //     ),
-                //     onPressed: () {},
-                //     child: Row(
-                //       mainAxisAlignment: MainAxisAlignment.center,
-                //       children: [
-                //         Image.asset(Helper.getAssetName("fb.png", "virtual")),
-                //         SizedBox(width: 30),
-                //         Text(
-                //           "Login with Facebook",
-                //           style: TextStyle(color: AppColors.background),
-                //         ),
-                //       ],
-                //     ),
-                //   ),
-                // ),
-                // Spacer(),
-                // SizedBox(
-                //   height: 50,
-                //   width: double.infinity,
-                //   child: ElevatedButton(
-                //     style: ButtonStyle(
-                //       backgroundColor: MaterialStateProperty.all(
-                //         Color(0xFFDD4B39),
-                //       ),
-                //     ),
-                //     onPressed: () {},
-                //     child: Row(
-                //       mainAxisAlignment: MainAxisAlignment.center,
-                //       children: [
-                //         Image.asset(
-                //           Helper.getAssetName("google.png", "virtual"),
-                //         ),
-                //         SizedBox(width: 30),
-                //         Text(
-                //           "Login with Google",
-                //           style: TextStyle(color: AppColors.background),
-                //         ),
-                //       ],
-                //     ),
-                //   ),
-                // ),
-                // Spacer(flex: 4),
                 GestureDetector(
                   onTap: () {
                     Navigator.of(
@@ -163,9 +117,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("Don't have an Account?"),
+                      Text("Chưa có tài khoản?"),
                       Text(
-                        "Sign Up",
+                        "Đăng ký",
                         style: TextStyle(
                           color: AppColors.orange,
                           fontWeight: FontWeight.bold,

@@ -28,10 +28,13 @@ class Foodhomecard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Image responsive
-          SizedBox(
-            width: double.infinity,
-            height: screenWidth * 0.6, // tỉ lệ 3:2
-            child: _image,
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: SizedBox(
+              width: double.infinity,
+              height: screenWidth * 0.6,
+              child: _image,
+            ), // giảm chiều cao ảnh
           ),
           const SizedBox(height: 10),
           Padding(

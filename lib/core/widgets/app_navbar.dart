@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
-import 'package:pbl6_vietnomi_mobile/core/widgets/NavBarItem.dart';
 import 'package:pbl6_vietnomi_mobile/core/constants/app_colors.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/routes/app_routes.dart';
-import 'package:image_picker/image_picker.dart';
 
-class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
+class AppNavbar extends StatefulWidget implements PreferredSizeWidget {
   final bool home;
   final bool menu;
   final bool offer;
@@ -21,21 +20,56 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
     this.more = false,
   }) : super(key: key);
 
-  //   final ImagePicker _picker = ImagePicker();
+  @override
+  State<AppNavbar> createState() => _AppNavbarState();
 
-  // Future<void> _pickImageFromGallery() async {
-  //   final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
-  //   if (image != null) {
-  //     // xử lý ảnh ở đây
-  //   }
-  // }
+  @override
+  Size get preferredSize => const Size.fromHeight(120);
+}
 
-  // Future<void> _pickImageFromCamera() async {
-  //   final XFile? image = await _picker.pickImage(source: ImageSource.camera);
-  //   if (image != null) {
-  //     // xử lý ảnh ở đây
-  //   }
-  // }
+class _AppNavbarState extends State<AppNavbar> {
+  final FlutterSecureStorage _secureStorage = FlutterSecureStorage();
+  Future<void> _logout() async {
+    // Xác nhận trước khi đăng xuất
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Đăng xuất"),
+        content: const Text("Bạn có chắc chắn muốn đăng xuất không?"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text("Hủy"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text("Đăng xuất", style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+
+    if (confirm != true) return; // Người dùng bấm Hủy
+
+    // Xóa dữ liệu user & token trong secure storage
+    await _secureStorage.delete(key: 'accessToken');
+    await _secureStorage.delete(key: 'user');
+
+    // Điều hướng về màn hình đăng nhập (tùy route của Khánh)
+    if (!mounted) return;
+    Navigator.of(
+      context,
+    ).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
+
+    // Hiển thị thông báo
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Đăng xuất thành công"),
+        backgroundColor: Colors.green,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,34 +108,36 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        NavBarItem(
-                          isActive: home,
-                          label: 'Home',
-                          icon: "home.png",
-                          activeIcon: "home_filled.png",
-                          routeName: AppRoutes.home,
+                        IconButton(
+                          onPressed: () => Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.home),
+                          icon: const Icon(Icons.home, color: Colors.grey),
+                          iconSize: 30,
                         ),
-                        NavBarItem(
-                          isActive: offer,
-                          label: 'Favorite',
-                          icon: "fav.png",
-                          activeIcon: "fav_filled.png",
-                          routeName: AppRoutes.offer,
+
+                        IconButton(
+                          onPressed: () => Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.offer),
+                          icon: const Icon(Icons.favorite, color: Colors.grey),
+                          iconSize: 30,
                         ),
+
                         const SizedBox(width: 40),
-                        NavBarItem(
-                          isActive: profile,
-                          label: 'Profile',
-                          icon: "user.png",
-                          activeIcon: "user_filled.png",
-                          routeName: AppRoutes.profile,
+
+                        IconButton(
+                          onPressed: () => Navigator.of(
+                            context,
+                          ).pushReplacementNamed(AppRoutes.profile),
+                          icon: const Icon(Icons.person, color: Colors.grey),
+                          iconSize: 30,
                         ),
-                        NavBarItem(
-                          isActive: more,
-                          label: 'More',
-                          icon: "menu.png",
-                          activeIcon: "menu_filled.png",
-                          routeName: AppRoutes.more,
+
+                        IconButton(
+                          icon: const Icon(Icons.logout, color: Colors.grey),
+                          iconSize: 30,
+                          onPressed: _logout,
                         ),
                       ],
                     ),
@@ -121,9 +157,7 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
                 height: 70,
                 child: FloatingActionButton(
                   elevation: 4,
-                  backgroundColor: home
-                      ? AppColors.placeholder
-                      : AppColors.orange,
+                  backgroundColor: AppColors.orange,
                   shape: const CircleBorder(),
                   onPressed: () {
                     showModalBottomSheet(
@@ -192,9 +226,6 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
       ),
     );
   }
-
-  @override
-  Size get preferredSize => const Size.fromHeight(120);
 }
 
 class CustomNavBarClipper extends CustomClipper<Path> {

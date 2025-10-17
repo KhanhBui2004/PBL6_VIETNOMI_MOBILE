@@ -83,3 +83,17 @@ class Food {
     };
   }
 }
+
+class FavorFood {
+  final int id;
+  final String image;
+  final String name;
+  FavorFood({required this.id, required this.image, required this.name});
+  factory FavorFood.fromJson(Map<String, dynamic> json) {
+    return FavorFood(
+      id: json['id'],
+      image: json['image_link'],
+      name: json['dish_name'],
+    );
+  }
+}

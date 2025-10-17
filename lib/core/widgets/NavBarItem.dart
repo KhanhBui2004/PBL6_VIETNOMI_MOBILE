@@ -4,7 +4,7 @@ import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
 
 class NavBarItem extends StatelessWidget {
   final bool isActive;
-  final String label;
+  // final String label;
   final String icon;
   final String activeIcon;
   final String routeName;
@@ -12,7 +12,7 @@ class NavBarItem extends StatelessWidget {
   const NavBarItem({
     super.key,
     required this.isActive,
-    required this.label,
+    // required this.label,
     required this.icon,
     required this.activeIcon,
     required this.routeName,
@@ -36,10 +36,10 @@ class NavBarItem extends StatelessWidget {
             // width: 25,
             // height: 25,
           ),
-          Text(
-            label,
-            style: TextStyle(color: isActive ? AppColors.orange : Colors.black),
-          ),
+          // Text(
+          //   label,
+          //   style: TextStyle(color: isActive ? AppColors.orange : Colors.black),
+          // ),
         ],
       ),
     );

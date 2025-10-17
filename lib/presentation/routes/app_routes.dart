@@ -18,4 +18,5 @@ class AppRoutes {
   static const detail = '/detail';
   static const camera_inference_screen = '/camera_inference_screen';
   static const img_inference_screen = '/img_inference_screen';
+  static const patchfood = '/Newfood';
 }

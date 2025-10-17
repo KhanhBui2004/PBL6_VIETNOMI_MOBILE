@@ -29,42 +29,6 @@ class CommentService {
     }
   }
 
-  // Future<Map<String, dynamic>> getFoodComment({
-  //   required int foodId,
-  //   int page = 1,
-  //   int limit = 10,
-  // }) async {
-  //   try {
-  //     final token = await _secureStorage.read(key: "accessToken");
-  //     final response = await _dio.get(
-  //       "${ApiEndpoints.comment}/food",
-  //       queryParameters: {'foodId': foodId, 'limit': limit, 'page': page},
-  //       options: Options(headers: {"Authorization": "Bearer $token"}),
-  //     );
-  //     print('Response comment data: ${response.data}');
-
-  //     // ✅ kiểm tra code từ server
-  //     if (response.data['code'] != 200) {
-  //       throw Exception("Server error: ${response.data['message']}");
-  //     }
-
-  //     // try {
-  //     final List<dynamic> commentList = (response.data['data'] as List)
-  //         .map((json) => Comment.fromJson(json))
-  //         .toList();
-
-  //     final int totalPages = response.data['pagination']?['totalPages'] ?? 1;
-
-  //     return {"comments": commentList, "totalPages": totalPages};
-  //     // } catch (e) {
-  //     //   throw Exception(
-  //     //     "Lỗi khi lấy danh sách comment: ${response.statusCode}",
-  //     //   );
-  //     // }
-  //   } on DioException catch (e) {
-  //     throw Exception("Lỗi comment: ${e.message}");
-  //   }
-  // }
   Future<Map<String, dynamic>> getFoodComment({
     required int foodId,
     int page = 1,
