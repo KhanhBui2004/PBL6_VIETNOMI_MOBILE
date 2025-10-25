@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../../core/constants/api_endpoints.dart';
@@ -62,27 +63,13 @@ class RatingService {
       final data = response.data;
       final avgStr = data['data']['averageRating'];
       final avg = double.tryParse(avgStr.toString()) ?? 0.0;
-      print("average: ${data['data']}");
+      debugPrint("average: ${data['data']}");
       return avg;
     } on DioException catch (e) {
       throw Exception("Error get averate rating: ${e.message}");
     }
   }
 
-  // Future<Map<String, dynamic>> getRating(int userId, int foodId) async {
-  //   try {
-  //     final token = await _secureStorage.read(key: "accessToken");
-  //     final response = await _dio.get(
-  //       "${ApiEndpoints.rating}/user-food",
-  //       queryParameters: {'userID': userId, 'foodID': foodId},
-  //       options: Options(headers: {"Authorization": "Bearer $token"}),
-  //     );
-  //     final data = response.data;
-  //     return {'rating': data['data']['rating'], 'rateId': data['data']['id']};
-  //   } on DioException catch (e) {
-  //     throw Exception("Error get rating: ${e.message}");
-  //   }
-  // }
   Future<Map<String, dynamic>> getRating(int userId, int foodId) async {
     try {
       final token = await _secureStorage.read(key: "accessToken");
@@ -93,7 +80,7 @@ class RatingService {
       );
       final data = response.data;
 
-      print("getRating response: $data");
+      debugPrint("getRating response: $data");
 
       // Nếu không có dữ liệu => return null
       if (data['data'] == null || (data['data'] as List).isEmpty) {
@@ -104,6 +91,29 @@ class RatingService {
       return {'rating': first['rating'], 'rateId': first['id']};
     } on DioException catch (e) {
       throw Exception("Error get rating: ${e.message}");
+    }
+  }
+
+  Future<int> getCountRating(int foodId) async {
+    try {
+      final token = await _secureStorage.read(key: "accessToken");
+      final response = await _dio.get(
+        ApiEndpoints.countrate,
+        queryParameters: {'foodID': foodId},
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
+      final data = response.data;
+
+      debugPrint("getCountRating response: $data");
+
+      // Nếu không có dữ liệu => return null
+      if (data['code'] == 200) {
+        return data['data'];
+      }
+
+      return -1;
+    } on DioException catch (e) {
+      throw Exception("Error get count rating: ${e.message}");
     }
   }
 }

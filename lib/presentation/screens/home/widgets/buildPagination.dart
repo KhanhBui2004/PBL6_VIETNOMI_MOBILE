@@ -7,12 +7,12 @@ class PaginationWidget extends StatelessWidget {
   final int maxPagesToShow;
 
   const PaginationWidget({
-    Key? key,
+    super.key,
     required this.currentPage,
     required this.totalPages,
     required this.onPageChanged,
     this.maxPagesToShow = 5,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

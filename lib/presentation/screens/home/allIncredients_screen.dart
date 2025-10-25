@@ -48,7 +48,7 @@ class _ViewAllIngredientScreenState extends State<AllIngredientsScreen> {
         _searchQuery = query ?? "";
       });
     } catch (e) {
-      print("Error: $e");
+      debugPrint("Error: $e");
     } finally {
       setState(() => _isLoading = false);
     }

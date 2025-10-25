@@ -33,6 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<Ingredient> _ingredients = [];
   List<Food> _foods = [];
+  List<Food> _myFoods = [];
   User? _user;
 
   bool _isLoading = true;
@@ -86,6 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _user = user;
         _isLoading = false;
       });
+      _fetchMyFoods();
     } else {
       setState(() => _isLoading = false);
     }
@@ -96,8 +98,48 @@ class _HomeScreenState extends State<HomeScreen> {
       final result = await _ratingService.getAverRating(foodId);
       return result;
     } catch (e) {
-      print("Error get Rating $e");
+      debugPrint("Error get Rating $e");
       return 0;
+    }
+  }
+
+  Future<int> _getCountRating(int foodId) async {
+    try {
+      final result = await _ratingService.getCountRating(foodId);
+      return result;
+    } catch (e) {
+      debugPrint("Error get Count Rating $e");
+      return 0;
+    }
+  }
+
+  Future<Map<String, dynamic>> _getRatingAndCount(int foodId) async {
+    try {
+      final rating = await _getAverRating(foodId);
+      final count = await _getCountRating(foodId);
+      return {'rating': rating, 'count': count};
+    } catch (e) {
+      debugPrint("Error get rating and count $e");
+      return {'rating': 0.0, 'count': 0};
+    }
+  }
+
+  Future<void> _fetchMyFoods() async {
+    try {
+      final result = await _foodService.getMyFood(
+        page: 1,
+        userId: int.parse(_user!.id),
+        limit: 5,
+      );
+      setState(() {
+        _myFoods = result['data'];
+        _isLoading = false;
+      });
+    } catch (e) {
+      debugPrint("Lỗi lấy món ăn của tôi (home): $e");
+      setState(() {
+        _isLoading = false;
+      });
     }
   }
 
@@ -263,8 +305,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             arguments: food.id.toString(),
                           );
                         },
-                        child: FutureBuilder<double>(
-                          future: _getAverRating(food.id), // gọi hàm async
+                        child: FutureBuilder<Map<String, dynamic>>(
+                          future: _getRatingAndCount(food.id), // gọi hàm async
                           builder: (context, snapshot) {
                             if (snapshot.connectionState ==
                                 ConnectionState.waiting) {
@@ -276,7 +318,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               );
                             }
 
-                            final rating = snapshot.data ?? 0.0;
+                            final rating = snapshot.data?['rating'] ?? 0.0;
+                            final count = snapshot.data?['count'] ?? 0;
+
                             return Foodhomecard(
                               name: food.dishName,
                               image: Image.network(
@@ -302,6 +346,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 },
                               ),
                               rating: rating,
+                              count: count,
                             );
                           },
                         ),
@@ -325,35 +370,79 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 20),
               Container(
-                // height: 250,
                 width: double.infinity,
                 padding: const EdgeInsets.only(left: 20),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      MostPopularCard(
-                        image: Image.asset(
-                          Helper.getAssetName("pizza4.jpg", "real"),
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              const Icon(Icons.image, size: 100),
+                child: _isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            ..._myFoods.take(5).map((myFood) {
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 10),
+                                child: InkWell(
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      AppRoutes.detail,
+                                      arguments: myFood.id.toString(),
+                                    );
+                                  },
+                                  child: FutureBuilder<Map<String, dynamic>>(
+                                    future: _getRatingAndCount(myFood.id),
+                                    builder: (context, snapshot) {
+                                      if (snapshot.connectionState ==
+                                          ConnectionState.waiting) {
+                                        return const SizedBox(
+                                          height: 150,
+                                          child: Center(
+                                            child: CircularProgressIndicator(),
+                                          ),
+                                        );
+                                      }
+
+                                      if (snapshot.hasError) {
+                                        return const SizedBox(
+                                          height: 150,
+                                          child: Center(
+                                            child: Icon(
+                                              Icons.error,
+                                              color: Colors.red,
+                                            ),
+                                          ),
+                                        );
+                                      }
+
+                                      final rating =
+                                          snapshot.data?['rating'] ?? 0.0;
+                                      final count =
+                                          snapshot.data?['count'] ?? 0;
+
+                                      return MostPopularCard(
+                                        image: Image.network(
+                                          myFood.imageLink,
+                                          fit: BoxFit.cover,
+                                          errorBuilder:
+                                              (context, error, stackTrace) =>
+                                                  const Icon(
+                                                    Icons.broken_image,
+                                                    size: 100,
+                                                  ),
+                                        ),
+                                        name: myFood.dishName,
+                                        rating: rating,
+                                        count: count,
+                                      );
+                                    },
+                                  ),
+                                ),
+                              );
+                            }),
+                            const SizedBox(width: 30),
+                          ],
                         ),
-                        name: "Cafe De Bambaa",
                       ),
-                      const SizedBox(width: 30),
-                      MostPopularCard(
-                        name: "Burger by Bella",
-                        image: Image.asset(
-                          Helper.getAssetName("dessert3.jpg", "real"),
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              const Icon(Icons.image, size: 100),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ),
             ],
           ),

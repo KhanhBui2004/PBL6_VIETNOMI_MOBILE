@@ -3,13 +3,21 @@ import 'package:pbl6_vietnomi_mobile/core/constants/app_colors.dart';
 import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
 
 class MostPopularCard extends StatelessWidget {
-  const MostPopularCard({Key? key, required String name, required Image image})
-    : _name = name,
-      _image = image,
-      super(key: key);
+  const MostPopularCard({
+    super.key,
+    required String name,
+    required Image image,
+    required double rating,
+    required int count,
+  }) : _name = name,
+       _image = image,
+       _rating = rating,
+       _count = count;
 
   final String _name;
   final Image _image;
+  final double _rating;
+  final int _count;
 
   @override
   Widget build(BuildContext context) {
@@ -41,27 +49,18 @@ class MostPopularCard extends StatelessWidget {
           const SizedBox(height: 4),
           Row(
             children: [
-              const Text("Cafe"),
+              // const Text("Cafe"),
               const SizedBox(width: 5),
-              const Padding(
-                padding: EdgeInsets.only(bottom: 5.0),
-                child: Text(
-                  ".",
-                  style: TextStyle(
-                    color: AppColors.orange,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 5),
-              const Text("Western Food"),
-              const SizedBox(width: 20),
               Image.asset(
                 Helper.getAssetName("star_filled.png", "virtual"),
                 height: 16,
               ),
               const SizedBox(width: 5),
-              const Text("4.9", style: TextStyle(color: AppColors.orange)),
+              Text("$_rating", style: TextStyle(color: AppColors.orange)),
+              const SizedBox(width: 5),
+              _count == 0
+                  ? Text("(Chưa có lượt đánh giá)")
+                  : Text("($_count lượt đánh giá)"),
             ],
           ),
         ],

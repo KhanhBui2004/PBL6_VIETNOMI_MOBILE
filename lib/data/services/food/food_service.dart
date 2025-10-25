@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/user_model.dart';
 import '../../models/food_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -70,11 +71,7 @@ class FoodService {
       final List<Food> favorfoods = (data['data'] as List)
           .map((json) => Food.fromJson(json))
           .toList();
-      print("userId $userId");
       final int totalPages = data['pagination']?['totalPages'] ?? 1;
-      print("userId $userId");
-      print("number favorite pages $totalPages");
-      print(favorfoods);
 
       return {
         'data': favorfoods,
@@ -124,12 +121,7 @@ class FoodService {
       final response = await _dio.patch(
         "${ApiEndpoints.food}/$id",
         data: data,
-        options: Options(
-          headers: {
-            "Authorization": "Bearer $token",
-            "Content-Type": "application/json",
-          },
-        ),
+        options: Options(headers: {"Authorization": "Bearer $token"}),
       );
 
       final resData = response.data;
@@ -139,8 +131,48 @@ class FoodService {
       };
     } on DioException catch (e) {
       // log lỗi chi tiết để debug
-      print("❌ Lỗi patchFood: ${e.response?.data ?? e.message}");
+      debugPrint("❌ Lỗi patchFood: ${e.response?.data ?? e.message}");
       throw Exception("Lỗi cập nhật món ăn: ${e.response?.data ?? e.message}");
+    }
+  }
+
+  Future<Map<String, dynamic>> getMyFood({
+    required int userId,
+    int limit = 10,
+    int page = 1,
+    String? query,
+  }) async {
+    try {
+      final token = await _secureStorage.read(key: "accessToken");
+      final response = await _dio.get(
+        ApiEndpoints.myfood,
+        queryParameters: {
+          "userID": userId,
+          "limit": limit,
+          "page": page,
+          "keyWord": query,
+        },
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
+
+      final data = response.data;
+      debugPrint("get my foods: $data");
+
+      final List<Food> myfoods = (data['data'] as List)
+          .map((json) => Food.fromJson(json))
+          .toList();
+      final int totalPages = data['pagination']?['totalPages'] ?? 1;
+
+      return {
+        'data': myfoods,
+        'message': data['message'],
+        'totalPages': totalPages,
+      };
+    } on DioException catch (e) {
+      debugPrint("Lỗi getMyFood: ${e.response?.data ?? e.message}");
+      throw Exception(
+        "Lỗi lấy món ăn của tôi: ${e.response?.data ?? e.message}",
+      );
     }
   }
 }

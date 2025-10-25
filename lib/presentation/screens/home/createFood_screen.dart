@@ -102,7 +102,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
         fiber: int.tryParse(_fiberController.text.trim()) ?? 0,
         sugar: int.tryParse(_sugarController.text.trim()) ?? 0,
         protein: int.tryParse(_proteinController.text.trim()) ?? 0,
-        imageLink: _imageLinkController.text.trim() ?? "",
+        imageLink: _imageLinkController.text.trim(),
       );
 
       Navigator.of(context).pop(); // ẩn loading
@@ -140,6 +140,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
     }
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -283,16 +284,15 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
 }
 
 class CustomFormImput extends StatelessWidget {
-  CustomFormImput({
-    Key? key,
+  const CustomFormImput({
+    super.key,
     required String label,
     // required String value,
     this.controller,
     bool isPassword = false,
   }) : _label = label,
        //  _value = value,
-       _isPassword = isPassword,
-       super(key: key);
+       _isPassword = isPassword;
 
   final String _label;
   // final String _value;

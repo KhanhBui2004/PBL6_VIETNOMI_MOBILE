@@ -8,14 +8,17 @@ class Foodhomecard extends StatelessWidget {
     required String name,
     required Image image,
     required double rating,
+    required int count,
   }) : _image = image,
        _name = name,
        _rating = rating,
+       _count = count,
        super(key: key);
 
   final String _name;
   final Image _image;
   final double _rating;
+  final int _count;
 
   @override
   Widget build(BuildContext context) {
@@ -56,16 +59,9 @@ class Foodhomecard extends StatelessWidget {
                   height: 16,
                 ),
                 Text('$_rating', style: TextStyle(color: AppColors.orange)),
-                // Text("(124 ratings)"),
-                // Text("Cafe"),
-                // Text(
-                //   ".",
-                //   style: TextStyle(
-                //     color: AppColors.orange,
-                //     fontWeight: FontWeight.w900,
-                //   ),
-                // ),
-                // Text("Western Food"),
+                _count == 0
+                    ? Text("(Chưa có lượt đánh giá)")
+                    : Text("($_count lượt đánh giá)"),
               ],
             ),
           ),

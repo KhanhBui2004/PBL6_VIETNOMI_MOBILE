@@ -6,7 +6,7 @@ import 'package:pbl6_vietnomi_mobile/presentation/routes/app_routes.dart';
 import 'widgets/buildPagination.dart';
 
 class ViewAllFoodScreen extends StatefulWidget {
-  const ViewAllFoodScreen({Key? key}) : super(key: key);
+  const ViewAllFoodScreen({super.key});
 
   @override
   State<ViewAllFoodScreen> createState() => _ViewAllFoodScreenState();
@@ -46,7 +46,7 @@ class _ViewAllFoodScreenState extends State<ViewAllFoodScreen> {
         _searchQuery = query ?? "";
       });
     } catch (e) {
-      print("Error: $e");
+      debugPrint("Error: $e");
     } finally {
       setState(() => _isLoading = false);
     }
