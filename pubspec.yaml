@@ -45,6 +45,7 @@ dependencies:
   path_provider: ^2.0.0 # Adjust version as needed
   archive: ^3.0.0 # Adjust version as needed, for unzipping
   http: ^1.0.0 # For downloading models
+  flutter_markdown: ^0.7.4+1
 
 dev_dependencies:
   flutter_test:

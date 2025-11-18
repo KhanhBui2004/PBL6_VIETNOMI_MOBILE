@@ -1,11 +1,60 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:typed_data';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 import '../models/dish_model.dart';
 
 class ApiService {
-  static const String baseUrl =
-      'https://warless-aden-atavistically.ngrok-free.dev'; // Thay đổi URL này
+  static const String baseUrl = 'http://localhost:8000';
+      // 'https://warless-aden-atavistically.ngrok-free.dev'; // Thay đổi URL này
+
+  static Future<Map<String, dynamic>> chatbot({
+    required String message,
+    dynamic imageFile,
+  }) async {
+    final uri = Uri.parse('$baseUrl/chat_agent');
+    final body = {
+      'message': message,
+    };
+    final request = http.MultipartRequest('POST', uri);
+    if (imageFile != null) {
+      // Read file bytes in a platform-agnostic way and attach as MultipartFile.fromBytes
+      Uint8List bytes;
+      String filename = 'file';
+      if (imageFile is XFile) {
+        bytes = await imageFile.readAsBytes();
+        filename = imageFile.name;
+      } else if (imageFile is Uint8List) {
+        bytes = imageFile;
+      } else {
+        // Try to handle objects that have a readAsBytes method (dynamic)
+        try {
+          final dynamic dyn = imageFile;
+          final List<int> b = await dyn.readAsBytes();
+          bytes = Uint8List.fromList(b);
+          filename = dyn.name ?? filename;
+        } catch (_) {
+          throw Exception('Unsupported imageFile type for multipart upload');
+        }
+      }
+
+      request.files.add(
+        http.MultipartFile.fromBytes('file', bytes, filename: filename),
+      );
+    }
+    request.fields.addAll(body);
+    final streamedResponse = await request.send();
+    final response = await http.Response.fromStream(streamedResponse);
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      return {
+        'answer': data['answer'] ?? '',
+        'similar_foods': data['similar_foods'] ?? [],
+      };
+    } else {
+      throw Exception('API call failed with status: ${response.statusCode}');
+    }
+  }
 
   /// Gọi API để lấy món ăn theo nguyên liệu được detect
   static Future<Map<String, List<DishModel>>> getRecommendationsByIngredients({
@@ -75,7 +124,7 @@ class ApiService {
 
   /// Gọi API để lấy món ăn theo hình ảnh tương tự response = requests.post(f"{API_URL}/recommend_by_image", files=files, params=query_params, timeout=30)
   static Future<Map<String, List<dynamic>>> getRecommendationsByImage({
-    required File imageFile,
+    required dynamic imageFile,
     required int userId,
     int topK = 5,
     double alpha = 0.5,
@@ -90,9 +139,30 @@ class ApiService {
       );
 
       final request = http.MultipartRequest('POST', uri);
-      request.files.add(
-        await http.MultipartFile.fromPath('file', imageFile.path),
-      );
+
+      // prepare bytes for upload similar to chatbot
+      if (imageFile != null) {
+        Uint8List bytes;
+        String filename = 'file';
+
+        if (imageFile is XFile) {
+          bytes = await imageFile.readAsBytes();
+          filename = imageFile.name;
+        } else if (imageFile is Uint8List) {
+          bytes = imageFile;
+        } else {
+          try {
+            final dynamic dyn = imageFile;
+            final List<int> b = await dyn.readAsBytes();
+            bytes = Uint8List.fromList(b);
+            filename = dyn.name ?? filename;
+          } catch (_) {
+            throw Exception('Unsupported imageFile type for multipart upload');
+          }
+        }
+
+        request.files.add(http.MultipartFile.fromBytes('file', bytes, filename: filename));
+      }
 
       final streamedResponse = await request.send().timeout(
         const Duration(seconds: 30),
