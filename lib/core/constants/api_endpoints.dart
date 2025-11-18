@@ -14,4 +14,5 @@ class ApiEndpoints {
   static const favorite = "$baseUrl/food/favorite";
   static const myfood = "$baseUrl/food/user";
   static const countrate = "$baseUrl/rating/food/count";
+  static const foodtag = "$baseUrl/foodTag";
 }

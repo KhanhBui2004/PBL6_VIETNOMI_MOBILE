@@ -270,6 +270,11 @@ class _ImgInferenceScreenState extends State<ImgInferenceScreen> {
                       recommendationFoods: _recommendationFoods,
                       detectedIngredients: _detectedIngredients,
                       isLoading: _isDishLoading,
+                      onDishTap: (id) => Navigator.pushNamed(
+                        context,
+                        AppRoutes.detail,
+                        arguments: id,
+                      ),
                     ),
                   ),
                 ],

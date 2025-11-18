@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
     // Kiểm tra token trong secure storage
     final token = await _secureStorage.read(key: 'accessToken');
 
-    print("token $token");
+    debugPrint("token $token");
 
     if (!mounted) return; // tránh lỗi nếu widget bị dispose sớm
 

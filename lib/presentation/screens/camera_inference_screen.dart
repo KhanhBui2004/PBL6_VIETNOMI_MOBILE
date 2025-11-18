@@ -11,7 +11,6 @@ import '../../services/api_service.dart';
 import '../widgets/dual_dish_list_widget.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/routes/app_routes.dart';
 
-
 class CameraInferenceScreen extends StatefulWidget {
   const CameraInferenceScreen({super.key});
 
@@ -46,18 +45,18 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
   List<DishModel> _foodsWithIngredients = [];
   List<DishModel> _recommendationFoods = [];
   bool _isDishLoading = false;
-  
+
   // Ingredient management with timeout
   final Map<String, DateTime> _ingredientLastSeen = {};
   final Duration _ingredientTimeout = const Duration(seconds: 5);
-  
+
   // API debounce
   DateTime? _lastApiCall;
   final Duration _apiDebounceDelay = const Duration(seconds: 3);
-  
+
   // Track previous ingredients to detect changes
   List<String> _previousIngredients = [];
-  
+
   // User ID for API calls (you can make this configurable)
   static const int _userId = 1;
 
@@ -116,21 +115,26 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
     if (!mounted) return;
 
     final now = DateTime.now();
-    
+
     // Extract ingredients from detection results với confidence > 0.7 và update last seen time
     final currentDetectedIngredients = <String>[];
-    
+
     for (var result in results) {
       // Chỉ lấy những detection có confidence > 0.7
       if (result.confidence > 0.7) {
         final originalClassName = result.className;
-        final normalizedIngredient = DishService.normalizeIngredientName(originalClassName);
-        
+        final normalizedIngredient = DishService.normalizeIngredientName(
+          originalClassName,
+        );
+
         // Debug logging để kiểm tra mapping
-        if (normalizedIngredient.isNotEmpty && normalizedIngredient != originalClassName) {
-          debugPrint('Ingredient mapped: $originalClassName -> $normalizedIngredient');
+        if (normalizedIngredient.isNotEmpty &&
+            normalizedIngredient != originalClassName) {
+          debugPrint(
+            'Ingredient mapped: $originalClassName -> $normalizedIngredient',
+          );
         }
-        
+
         if (normalizedIngredient.isNotEmpty) {
           currentDetectedIngredients.add(normalizedIngredient);
           _ingredientLastSeen[normalizedIngredient] = now;
@@ -142,7 +146,7 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
     _ingredientLastSeen.removeWhere((ingredient, lastSeen) {
       return now.difference(lastSeen) > _ingredientTimeout;
     });
-    
+
     // Update detected ingredients to include all ingredients still within timeout
     final allActiveIngredients = _ingredientLastSeen.keys.toList();
 
@@ -152,21 +156,25 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
     });
 
     // Check if ingredients have changed
-    final ingredientsChanged = !_areListsEqual(allActiveIngredients, _previousIngredients);
-    
+    final ingredientsChanged = !_areListsEqual(
+      allActiveIngredients,
+      _previousIngredients,
+    );
+
     // Call API only if ingredients changed and we have ingredients
     if (allActiveIngredients.isNotEmpty && ingredientsChanged) {
       // Optional debounce: only call if enough time has passed since last call
-      final shouldCallApi = _lastApiCall == null || 
-                           now.difference(_lastApiCall!) > _apiDebounceDelay;
-      
+      final shouldCallApi =
+          _lastApiCall == null ||
+          now.difference(_lastApiCall!) > _apiDebounceDelay;
+
       if (shouldCallApi) {
         _lastApiCall = now;
         _previousIngredients = List<String>.from(allActiveIngredients);
         _fetchDishRecommendations(allActiveIngredients);
       }
     }
-    
+
     // Update previous ingredients tracking when ingredients become empty
     if (allActiveIngredients.isEmpty && _previousIngredients.isNotEmpty) {
       _previousIngredients.clear();
@@ -180,7 +188,7 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
         'Detection $i: ${r.className} (${(r.confidence * 100).toStringAsFixed(1)}%) at ${r.boundingBox}',
       );
     }
-    
+
     debugPrint('Detected ingredients: $_detectedIngredients');
   }
 
@@ -254,7 +262,9 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
                 if (_modelPath != null && !_isModelLoading) ...[
                   Builder(
                     builder: (context) {
-                      debugPrint('[CameraInferenceScreen] Creating YOLOView with modelPath: $_modelPath');
+                      debugPrint(
+                        '[CameraInferenceScreen] Creating YOLOView with modelPath: $_modelPath',
+                      );
                       return YOLOView(
                         key: _useController
                             ? const ValueKey('yolo_view_static')
@@ -285,8 +295,7 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
                       );
                     },
                   ),
-                ]
-                else if (_isModelLoading)
+                ] else if (_isModelLoading)
                   IgnorePointer(
                     child: Container(
                       color: Colors.black87,
@@ -321,9 +330,10 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
                                     child: LinearProgressIndicator(
                                       value: _downloadProgress,
                                       backgroundColor: Colors.white24,
-                                      valueColor: const AlwaysStoppedAnimation<Color>(
-                                        Colors.white,
-                                      ),
+                                      valueColor:
+                                          const AlwaysStoppedAnimation<Color>(
+                                            Colors.white,
+                                          ),
                                       minHeight: 4,
                                     ),
                                   ),
@@ -352,7 +362,9 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
 
                 // Top info pills (detection, FPS, and current threshold)
                 Positioned(
-                  top: MediaQuery.of(context).padding.top + (isLandscape ? 8 : 16),
+                  top:
+                      MediaQuery.of(context).padding.top +
+                      (isLandscape ? 8 : 16),
                   left: isLandscape ? 8 : 16,
                   right: isLandscape ? 8 : 16,
                   child: Column(
@@ -453,7 +465,9 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
                       child: SliderTheme(
                         data: SliderTheme.of(context).copyWith(
                           activeTrackColor: Colors.yellow,
-                          inactiveTrackColor: Colors.white.withValues(alpha: 0.3),
+                          inactiveTrackColor: Colors.white.withValues(
+                            alpha: 0.3,
+                          ),
                           thumbColor: Colors.yellow,
                           overlayColor: Colors.yellow.withValues(alpha: 0.2),
                         ),
@@ -475,13 +489,18 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
 
                 // Camera flip top-left
                 Positioned(
-                  top: MediaQuery.of(context).padding.top + (isLandscape ? 8 : 16),
+                  top:
+                      MediaQuery.of(context).padding.top +
+                      (isLandscape ? 8 : 16),
                   left: isLandscape ? 8 : 16,
                   child: CircleAvatar(
                     radius: isLandscape ? 20 : 24,
                     backgroundColor: Colors.black.withValues(alpha: 0.5),
                     child: IconButton(
-                      icon: const Icon(Icons.flip_camera_ios, color: Colors.white),
+                      icon: const Icon(
+                        Icons.flip_camera_ios,
+                        color: Colors.white,
+                      ),
                       onPressed: () {
                         setState(() {
                           _isFrontCamera = !_isFrontCamera;
@@ -520,11 +539,7 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(
-                        Icons.visibility,
-                        color: Colors.blue[700],
-                        size: 20,
-                      ),
+                      Icon(Icons.visibility, color: Colors.blue[700], size: 20),
                       const SizedBox(width: 8),
                       Text(
                         'Nguyên liệu đã phát hiện',
@@ -575,63 +590,68 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
                   top: BorderSide(color: Colors.grey[300]!, width: 1),
                 ),
               ),
-            child: Column(
-              children: [
-                // Header
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.restaurant_menu,
-                        color: Colors.orange[700],
-                        size: 24,
-                      ),
-                      const SizedBox(width: 8),
-                      const Text(
-                        'Suggested Dishes',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+              child: Column(
+                children: [
+                  // Header
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.restaurant_menu,
+                          color: Colors.orange[700],
+                          size: 24,
                         ),
-                      ),
-                      const Spacer(),
-                      if (_detectedIngredients.isNotEmpty)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
+                        const SizedBox(width: 8),
+                        const Text(
+                          'Suggested Dishes',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
                           ),
-                          decoration: BoxDecoration(
-                            color: Colors.green[100],
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.green[300]!),
-                          ),
-                          child: Text(
-                            '${_detectedIngredients.length} ingredients',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.green[800],
-                              fontWeight: FontWeight.w500,
+                        ),
+                        const Spacer(),
+                        if (_detectedIngredients.isNotEmpty)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.green[100],
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.green[300]!),
+                            ),
+                            child: Text(
+                              '${_detectedIngredients.length} ingredients',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.green[800],
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
 
-                // Dish list
-                Expanded(
-                  child: DualDishListWidget(
-                    foodsWithIngredients: _foodsWithIngredients,
-                    recommendationFoods: _recommendationFoods,
-                    detectedIngredients: _detectedIngredients,
-                    isLoading: _isDishLoading,
+                  // Dish list
+                  Expanded(
+                    child: DualDishListWidget(
+                      foodsWithIngredients: _foodsWithIngredients,
+                      recommendationFoods: _recommendationFoods,
+                      detectedIngredients: _detectedIngredients,
+                      isLoading: _isDishLoading,
+                      onDishTap: (id) => Navigator.pushNamed(
+                        context,
+                        AppRoutes.detail,
+                        arguments: id,
+                      ),
+                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
             ),
           ),
         ],
@@ -859,7 +879,9 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
       // Use ModelManager to get the model path
       // This will automatically download if not found locally
       final modelPath = await _modelManager.getModelPath(_selectedModel);
-      debugPrint('[CameraInferenceScreen] ModelManager returned path: $modelPath');
+      debugPrint(
+        '[CameraInferenceScreen] ModelManager returned path: $modelPath',
+      );
 
       if (mounted) {
         setState(() {
@@ -868,7 +890,7 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
           _loadingMessage = '';
           _downloadProgress = 0.0;
         });
-        
+
         debugPrint('[CameraInferenceScreen] Set _modelPath to: $_modelPath');
 
         if (modelPath == null) {
@@ -921,15 +943,15 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
   /// Helper method to compare two string lists for equality
   bool _areListsEqual(List<String> list1, List<String> list2) {
     if (list1.length != list2.length) return false;
-    
+
     // Sort both lists to compare content regardless of order
     final sorted1 = List<String>.from(list1)..sort();
     final sorted2 = List<String>.from(list2)..sort();
-    
+
     for (int i = 0; i < sorted1.length; i++) {
       if (sorted1[i] != sorted2[i]) return false;
     }
-    
+
     return true;
   }
 }

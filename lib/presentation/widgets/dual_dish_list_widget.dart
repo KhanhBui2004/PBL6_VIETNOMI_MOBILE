@@ -1,3 +1,5 @@
+// import 'dart:nativewrappers/_internal/vm/lib/ffi_allocation_patch.dart';
+
 import 'package:flutter/material.dart';
 import '../../models/dish_model.dart';
 
@@ -7,13 +9,16 @@ class DualDishListWidget extends StatelessWidget {
   final List<String> detectedIngredients;
   final bool isLoading;
 
+  final Function(String)? onDishTap;
+
   const DualDishListWidget({
-    Key? key,
+    super.key,
     required this.foodsWithIngredients,
     required this.recommendationFoods,
     required this.detectedIngredients,
     this.isLoading = false,
-  }) : super(key: key);
+    this.onDishTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -34,9 +39,7 @@ class DualDishListWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              border: Border(
-                bottom: BorderSide(color: Colors.grey[300]!),
-              ),
+              border: Border(bottom: BorderSide(color: Colors.grey[300]!)),
             ),
             child: TabBar(
               labelColor: Colors.orange[700],
@@ -74,14 +77,16 @@ class DualDishListWidget extends StatelessWidget {
                 // Tab 1: Foods with ingredients
                 _buildFoodList(
                   foods: foodsWithIngredients,
-                  emptyMessage: 'Chưa phát hiện nguyên liệu nào.\nHãy hướng camera về các nguyên liệu để tìm món ăn!',
+                  emptyMessage:
+                      'Chưa phát hiện nguyên liệu nào.\nHãy hướng camera về các nguyên liệu để tìm món ăn!',
                   showMatchingInfo: true,
                 ),
 
                 // Tab 2: Recommendation foods
                 _buildFoodList(
                   foods: recommendationFoods,
-                  emptyMessage: 'Chưa có gợi ý món ăn.\nHệ thống sẽ gợi ý món ăn phù hợp với sở thích của bạn.',
+                  emptyMessage:
+                      'Chưa có gợi ý món ăn.\nHệ thống sẽ gợi ý món ăn phù hợp với sở thích của bạn.',
                   showMatchingInfo: false,
                 ),
               ],
@@ -104,19 +109,12 @@ class DualDishListWidget extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.restaurant_menu,
-                size: 64,
-                color: Colors.grey[400],
-              ),
+              Icon(Icons.restaurant_menu, size: 64, color: Colors.grey[400]),
               const SizedBox(height: 16),
               Text(
                 emptyMessage,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.grey[600],
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: Colors.grey[600], fontSize: 16),
               ),
             ],
           ),
@@ -129,7 +127,10 @@ class DualDishListWidget extends StatelessWidget {
       itemCount: foods.length,
       itemBuilder: (context, index) {
         final dish = foods[index];
-        return _buildDishCard(dish, showMatchingInfo);
+        return InkWell(
+          onTap: () => onDishTap?.call(dish.id),
+          child: _buildDishCard(dish, showMatchingInfo),
+        );
       },
     );
   }
@@ -138,11 +139,8 @@ class DualDishListWidget extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
-        onTap: () => _showDishDetails(dish),
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(12.0),
@@ -175,9 +173,9 @@ class DualDishListWidget extends StatelessWidget {
                         ),
                 ),
               ),
-              
+
               const SizedBox(width: 12),
-              
+
               // Dish info
               Expanded(
                 child: Column(
@@ -193,29 +191,30 @@ class DualDishListWidget extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    
+
                     const SizedBox(height: 4),
-                    
+
                     // Description
                     if (dish.description != null)
                       Text(
                         dish.description!,
-                        style: TextStyle(
-                          color: Colors.grey[600],
-                          fontSize: 14,
-                        ),
+                        style: TextStyle(color: Colors.grey[600], fontSize: 14),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
-                    
+
                     const SizedBox(height: 8),
-                    
+
                     // Additional info row
                     Row(
                       children: [
                         // Cooking time
                         if (dish.cookingTime != null) ...[
-                          Icon(Icons.access_time, size: 14, color: Colors.grey[600]),
+                          Icon(
+                            Icons.access_time,
+                            size: 14,
+                            color: Colors.grey[600],
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             '${dish.cookingTime}p',
@@ -226,7 +225,7 @@ class DualDishListWidget extends StatelessWidget {
                           ),
                           const SizedBox(width: 12),
                         ],
-                        
+
                         // Serving size
                         if (dish.servingSize != null) ...[
                           Icon(Icons.people, size: 14, color: Colors.grey[600]),
@@ -241,9 +240,9 @@ class DualDishListWidget extends StatelessWidget {
                         ],
                       ],
                     ),
-                    
+
                     const SizedBox(height: 8),
-                    
+
                     // Matching info or score
                     if (showMatchingInfo && dish.matchingCount != null)
                       Container(
@@ -282,7 +281,7 @@ class DualDishListWidget extends StatelessWidget {
                             Icon(Icons.star, size: 12, color: Colors.blue[800]),
                             const SizedBox(width: 2),
                             Text(
-                              '${dish.score!.toStringAsFixed(1)}',
+                              dish.score!.toStringAsFixed(1),
                               style: TextStyle(
                                 fontSize: 10,
                                 color: Colors.blue[800],

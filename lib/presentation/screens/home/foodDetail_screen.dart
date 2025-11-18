@@ -6,10 +6,13 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pbl6_vietnomi_mobile/core/constants/app_colors.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/comment_model.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/foodDetail_model.dart';
+import 'package:pbl6_vietnomi_mobile/data/models/ingredient_model.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/user_model.dart';
 import 'package:pbl6_vietnomi_mobile/data/services/food/comment_service.dart';
 import 'package:pbl6_vietnomi_mobile/data/services/food/detail_service.dart';
+import 'package:pbl6_vietnomi_mobile/data/services/food/ingredient_service.dart';
 import 'package:pbl6_vietnomi_mobile/data/services/food/rating_service.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/routes/app_routes.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/home/widgets/buildPagination.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/home/widgets/commentItem.dart';
 import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
@@ -30,6 +33,10 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
   final FoodDetailService _foodDetailService = FoodDetailService();
   final RatingService _ratingService = RatingService();
   final CommentService _commentService = CommentService();
+  final IngredientService _tagService = IngredientService();
+
+  List<Tag> _tags = [];
+  bool _isTagLoading = true;
 
   Detail? _foodDetail;
   String? _userId;
@@ -52,6 +59,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
     _getRating();
     _loadComments(page: 1);
     _getAverRating();
+    _loadTags();
   }
 
   Future<void> _loadUser() async {
@@ -168,6 +176,19 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
       });
     } catch (e) {
       print("Error get Rating $e");
+    }
+  }
+
+  Future<void> _loadTags() async {
+    try {
+      final tags = await _tagService.getTagsByFoodId(widget.foodId);
+      setState(() {
+        _tags = tags;
+        _isTagLoading = false;
+      });
+    } catch (e) {
+      debugPrint("Error loading tags: $e");
+      setState(() => _isTagLoading = false);
     }
   }
 
@@ -504,6 +525,59 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                     vertical: 10,
                                   ),
                                   child: Text(food.cookingMethod),
+                                ),
+
+                                _buildSectionTitle("Nhãn"),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20,
+                                    vertical: 10,
+                                  ),
+                                  child: _isTagLoading
+                                      ? const Center(
+                                          child: CircularProgressIndicator(),
+                                        )
+                                      : _tags.isEmpty
+                                      ? const Text("Không có nhãn")
+                                      : Wrap(
+                                          spacing: 8,
+                                          runSpacing: 6,
+                                          children: _tags.map((tag) {
+                                            return GestureDetector(
+                                              onTap: () {
+                                                // 👉 Có thể điều hướng đến danh sách món có tag này
+                                                Navigator.pushNamed(
+                                                  context,
+                                                  AppRoutes.foodsoftag,
+                                                  arguments: tag.id,
+                                                );
+                                              },
+                                              child: Container(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 12,
+                                                      vertical: 6,
+                                                    ),
+                                                decoration: BoxDecoration(
+                                                  color: Colors.orange
+                                                      .withOpacity(0.1),
+                                                  borderRadius:
+                                                      BorderRadius.circular(20),
+                                                  border: Border.all(
+                                                    color: AppColors.orange,
+                                                  ),
+                                                ),
+                                                child: Text(
+                                                  tag.name,
+                                                  style: const TextStyle(
+                                                    color: AppColors.orange,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                        ),
                                 ),
 
                                 /// comments

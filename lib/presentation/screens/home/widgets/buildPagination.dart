@@ -46,19 +46,21 @@ class PaginationWidget extends StatelessWidget {
     // Numbered pages
     for (int i = startPage; i <= endPage; i++) {
       buttons.add(
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2),
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: currentPage == i
-                  ? Colors.orange
-                  : Colors.grey.shade300,
-              foregroundColor: currentPage == i ? Colors.white : Colors.black,
-              minimumSize: const Size(40, 36),
-              padding: EdgeInsets.zero,
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 0),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: currentPage == i
+                    ? Colors.orange
+                    : Colors.grey.shade300,
+                foregroundColor: currentPage == i ? Colors.white : Colors.black,
+                minimumSize: const Size(32, 36),
+                padding: EdgeInsets.zero,
+              ),
+              onPressed: () => onPageChanged(i),
+              child: Text("$i"),
             ),
-            onPressed: () => onPageChanged(i),
-            child: Text("$i"),
           ),
         ),
       );

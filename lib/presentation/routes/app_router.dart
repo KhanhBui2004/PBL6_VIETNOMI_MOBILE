@@ -3,8 +3,10 @@ import 'package:pbl6_vietnomi_mobile/presentation/screens/auth/forgetPw_screen.d
 import 'package:pbl6_vietnomi_mobile/presentation/screens/auth/newPw_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/auth/sentOTP_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/auth/signup_screen.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/chatbot/chatBot_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/home/createFood_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/home/foodDetail_screen.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/home/foodsOfTag.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/home/viewAllFood_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/camera_inference_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/img_inference_screen.dart';
@@ -56,8 +58,13 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const MenuScreen());
       case AppRoutes.allfood:
         return MaterialPageRoute(builder: (_) => const ViewAllFoodScreen());
+      case AppRoutes.foodsoftag:
+        final id = settings.arguments as int;
+        return MaterialPageRoute(builder: (_) => FoodsOfTagScreen(tagId: id));
       case AppRoutes.patchfood:
         return MaterialPageRoute(builder: (_) => const CreatefoodScreen());
+      case AppRoutes.chatbot:
+        return MaterialPageRoute(builder: (_) => const ChatbotScreen());
       case AppRoutes.detail:
         final id = settings.arguments as String;
         return MaterialPageRoute(builder: (_) => FoodDetailScreen(foodId: id));

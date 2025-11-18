@@ -5,7 +5,7 @@ import '../models/dish_model.dart';
 
 class ApiService {
   static const String baseUrl =
-      'https://604a26fe666d.ngrok-free.app'; // Thay đổi URL này
+      'https://warless-aden-atavistically.ngrok-free.dev'; // Thay đổi URL này
 
   /// Gọi API để lấy món ăn theo nguyên liệu được detect
   static Future<Map<String, List<DishModel>>> getRecommendationsByIngredients({

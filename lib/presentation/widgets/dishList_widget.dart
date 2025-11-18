@@ -7,13 +7,16 @@ class DishListWidget extends StatelessWidget {
   final List<dynamic> detectedIngredients;
   final bool isLoading;
 
+  final Function(String)? onDishTap;
+
   const DishListWidget({
-    Key? key,
+    super.key,
     required this.foodsWithIngredients,
     required this.recommendationFoods,
     required this.detectedIngredients,
     this.isLoading = false,
-  }) : super(key: key);
+    this.onDishTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -122,18 +125,31 @@ class DishListWidget extends StatelessWidget {
       itemCount: foods.length,
       itemBuilder: (context, index) {
         final dish = foods[index];
-        return _buildDishCard(dish, showMatchingInfo);
+        // return InkWell(
+        //   child: _buildDishCard(dish, showMatchingInfo),
+        //   onTap: () => onDishTap?.call(dish.id),
+        // );
+        return _buildDishCard(
+          dish,
+          showMatchingInfo,
+          onTap: () => onDishTap?.call(dish.id),
+        );
       },
     );
   }
 
-  Widget _buildDishCard(DishModel dish, bool showMatchingInfo) {
+  Widget _buildDishCard(
+    DishModel dish,
+    bool showMatchingInfo, {
+    VoidCallback? onTap,
+  }) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
-        onTap: () => _showDishDetails(dish),
+        // onTap: () => _showDishDetails(dish),
+        onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(12.0),

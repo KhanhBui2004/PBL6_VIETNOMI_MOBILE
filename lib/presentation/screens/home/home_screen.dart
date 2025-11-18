@@ -173,8 +173,74 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              const SearchBar(title: "Tìm kiếm"),
-              const SizedBox(height: 20),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: GestureDetector(
+                  onTapDown: (_) => setState(() {}),
+                  onTapUp: (_) => setState(() {}),
+                  onTapCancel: () => setState(() {}),
+                  onTap: () {
+                    Navigator.of(context).pushNamed(AppRoutes.chatbot);
+                  },
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOut,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Colors.orange.shade300,
+                          Colors.deepOrange.shade400,
+                        ],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.orange.withOpacity(0.4),
+                          blurRadius: 16,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withOpacity(0.2),
+                          ),
+                          padding: const EdgeInsets.all(10),
+                          child: const Icon(
+                            Icons.smart_toy_rounded,
+                            size: 32,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Text(
+                            "Trợ lý ẩm thực AI",
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        const Icon(
+                          Icons.arrow_forward_ios,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 30),
 
               // --- Category dynamic ---
               Container(
@@ -189,20 +255,28 @@ class _HomeScreenState extends State<HomeScreen> {
                             ..._ingredients.take(4).map((ingredient) {
                               return Padding(
                                 padding: const EdgeInsets.only(right: 10),
-                                child: CategoryCard(
-                                  image: Image.network(
-                                    ingredient.imageUrl,
-                                    fit: BoxFit.cover,
-                                    width: 100,
-                                    height: 100,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return const Icon(
-                                        Icons.broken_image,
-                                        size: 100,
-                                      );
-                                    },
+                                child: GestureDetector(
+                                  onTap: () => Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.foodsoftag,
+                                    arguments: ingredient.id,
                                   ),
-                                  name: ingredient.name,
+                                  child: CategoryCard(
+                                    image: Image.network(
+                                      ingredient.imageUrl,
+                                      fit: BoxFit.cover,
+                                      width: 100,
+                                      height: 100,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                            return const Icon(
+                                              Icons.broken_image,
+                                              size: 100,
+                                            );
+                                          },
+                                    ),
+                                    name: ingredient.name,
+                                  ),
                                 ),
                               );
                             }),
@@ -371,7 +445,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 20),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.only(left: 20),
+                padding: const EdgeInsets.only(left: 20, right: 20),
                 child: _isLoading
                     ? const Center(child: CircularProgressIndicator())
                     : SingleChildScrollView(
