@@ -29,6 +29,20 @@ class AppNavbar extends StatefulWidget implements PreferredSizeWidget {
 
 class _AppNavbarState extends State<AppNavbar> {
   final FlutterSecureStorage _secureStorage = FlutterSecureStorage();
+
+  Future<void> _checkToken() async {
+    final token = await _secureStorage.read(key: 'accessToken');
+
+    if (token == null || token.isEmpty) {
+      // Token hết hạn hoặc bị xoá → tự đăng xuất
+      if (!mounted) return;
+
+      Navigator.of(
+        context,
+      ).pushNamedAndRemoveUntil(AppRoutes.login, (route) => false);
+    }
+  }
+
   Future<void> _logout() async {
     // Xác nhận trước khi đăng xuất
     final confirm = await showDialog<bool>(
@@ -72,6 +86,12 @@ class _AppNavbarState extends State<AppNavbar> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _checkToken();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 120,
@@ -109,6 +129,7 @@ class _AppNavbarState extends State<AppNavbar> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         IconButton(
+                          key: const Key("nav_favorite_btn"),
                           onPressed: () => Navigator.of(
                             context,
                           ).pushReplacementNamed(AppRoutes.home),
@@ -155,68 +176,41 @@ class _AppNavbarState extends State<AppNavbar> {
               child: SizedBox(
                 width: 70,
                 height: 70,
-                child: FloatingActionButton(
-                  elevation: 4,
-                  backgroundColor: AppColors.orange,
-                  shape: const CircleBorder(),
-                  onPressed: () {
-                    showModalBottomSheet(
-                      context: context,
-                      backgroundColor: Colors.white,
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(20),
-                        ),
+                child: Container(
+                  width: 70,
+                  height: 70,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Colors.orange.shade300,
+                        Colors.deepOrange.shade400,
+                      ],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        blurRadius: 8,
+                        offset: Offset(0, 4),
                       ),
-                      builder: (BuildContext context) {
-                        return SafeArea(
-                          child: ClipRRect(
-                            borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(20),
-                            ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                ListTile(
-                                  leading: const Icon(
-                                    Icons.photo_library,
-                                    color: Colors.orange,
-                                  ),
-                                  title: const Text('Tải ảnh lên'),
-                                  onTap: () {
-                                    Navigator.pop(context);
-                                    Navigator.pushNamed(
-                                      context,
-                                      AppRoutes.img_inference_screen,
-                                    );
-                                  },
-                                ),
-                                const Divider(height: 1),
-                                ListTile(
-                                  leading: const Icon(
-                                    Icons.camera_alt,
-                                    color: Colors.orange,
-                                  ),
-                                  title: const Text('Mở camera'),
-                                  onTap: () {
-                                    Navigator.pop(context);
-                                    Navigator.pushNamed(
-                                      context,
-                                      AppRoutes.camera_inference_screen,
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    );
-                  },
-                  child: Image.asset(
-                    Helper.getAssetName("camera.png", "virtual"),
-                    width: 40,
-                    height: 40,
+                    ],
+                  ),
+                  child: RawMaterialButton(
+                    shape: const CircleBorder(),
+                    onPressed: () {
+                      Navigator.pop(context);
+                      Navigator.pushNamed(
+                        context,
+                        AppRoutes.camera_inference_screen,
+                      );
+                    },
+                    child: const Icon(
+                      Icons.camera_alt,
+                      color: Colors.white,
+                      size: 35,
+                    ),
                   ),
                 ),
               ),

@@ -33,7 +33,9 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     setState(() {
       // Prepare user message; include image bytes if pinned so it stays in chat
       final Map<String, dynamic> userMsg = {
-        "answer": userText.isNotEmpty ? userText : ( _pinnedImageBytes != null ? "[Đã gửi ảnh]" : "" ),
+        "answer": userText.isNotEmpty
+            ? userText
+            : (_pinnedImageBytes != null ? "[Đã gửi ảnh]" : ""),
         "is_user": true,
       };
       if (_pinnedImageBytes != null) {
@@ -43,14 +45,20 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
 
       _messages.add(userMsg);
       _isLoading = true;
+
+      _pinnedImageBytes = null;
+      _pinnedImageName = null;
     });
 
     _controller.clear();
 
     try {
       // Gọi API chatbot, truyền image nếu có
-      final response = await fetchChatbotResponse(userText, imageFile: _pinnedImageBytes);
-      
+      final response = await fetchChatbotResponse(
+        userText,
+        imageFile: _pinnedImageBytes,
+      );
+
       setState(() {
         // Thêm response từ chatbot
         _messages.add({
@@ -60,25 +68,19 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
         });
         _isLoading = false;
       });
-      
-      // clear pinned image after successful send
-      setState(() {
-        _pinnedImageBytes = null;
-        _pinnedImageName = null;
-      });
-
       // Tự động scroll xuống cuối
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
     } catch (e) {
       setState(() {
         _messages.add({
-          "answer": "Xin lỗi, đã có lỗi xảy ra khi kết nối tới dịch vụ trợ lý ẩm thực. Vui lòng thử lại sau.",
+          "answer":
+              "Xin lỗi, đã có lỗi xảy ra khi kết nối tới dịch vụ trợ lý ẩm thực. Vui lòng thử lại sau.",
           "similar_foods": [],
           "is_user": false,
         });
         _isLoading = false;
       });
-      
+
       // Tự động scroll xuống cuối
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
     }
@@ -88,7 +90,10 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
   Future<void> _pickPinnedImage() async {
     try {
       final ImagePicker picker = ImagePicker();
-      final XFile? picked = await picker.pickImage(source: ImageSource.gallery, imageQuality: 85);
+      final XFile? picked = await picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 85,
+      );
       if (picked != null) {
         final bytes = await picked.readAsBytes();
         setState(() {
@@ -124,25 +129,33 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
   String _formatMarkdownContent(String content) {
     // Đảm bảo có xuống dòng sau các heading
     content = content.replaceAllMapped(
-      RegExp(r'(^|\n)(#{1,6})\s*([^\n]+)'), 
-      (match) => '${match.group(1)}${match.group(2)} ${match.group(3)}\n'
+      RegExp(r'(^|\n)(#{1,6})\s*([^\n]+)'),
+      (match) => '${match.group(1)}${match.group(2)} ${match.group(3)}\n',
     );
-    
+
     // Đảm bảo có xuống dòng trước và sau code blocks
     content = content.replaceAllMapped(
-      RegExp(r'```([^`]+)```'), 
-      (match) => '\n```${match.group(1)}```\n'
+      RegExp(r'```([^`]+)```'),
+      (match) => '\n```${match.group(1)}```\n',
     );
-    
+
     return content.trim();
   }
 
-  Future<Map<String, dynamic>> fetchChatbotResponse(String message, {Uint8List? imageFile}) async {
+  Future<Map<String, dynamic>> fetchChatbotResponse(
+    String message, {
+    Uint8List? imageFile,
+  }) async {
     try {
-      final data = await ApiService.chatbot(message: message, imageFile: imageFile);
+      final data = await ApiService.chatbot(
+        message: message,
+        imageFile: imageFile,
+      );
 
       return {
-        "answer": data['answer']?.toString() ?? "Xin lỗi, tôi không thể trả lời câu hỏi này.",
+        "answer":
+            data['answer']?.toString() ??
+            "Xin lỗi, tôi không thể trả lời câu hỏi này.",
         "similar_foods": data['similar_foods'] ?? [],
       };
     } catch (e) {
@@ -175,7 +188,9 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                     height: 16,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.orange.shade600),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        Colors.orange.shade600,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -223,18 +238,24 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
           if (!isUser) const SizedBox(width: 10),
           Flexible(
             child: Column(
-              crossAxisAlignment: isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+              crossAxisAlignment: isUser
+                  ? CrossAxisAlignment.end
+                  : CrossAxisAlignment.start,
               children: [
                 Container(
                   padding: EdgeInsets.all(isUser ? 14 : 12),
                   decoration: BoxDecoration(
-                    color: isUser ? Colors.orange.shade600 : Colors.grey.shade200,
+                    color: isUser
+                        ? Colors.orange.shade600
+                        : Colors.grey.shade200,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Column(
-                    crossAxisAlignment: isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                    crossAxisAlignment: isUser
+                        ? CrossAxisAlignment.end
+                        : CrossAxisAlignment.start,
                     children: [
-                      isUser 
+                      isUser
                           ? Text(
                               msg["answer"] ?? "",
                               style: TextStyle(
@@ -268,7 +289,9 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                                 codeblockDecoration: BoxDecoration(
                                   color: Colors.grey.shade200,
                                   borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: Colors.grey.shade300),
+                                  border: Border.all(
+                                    color: Colors.grey.shade300,
+                                  ),
                                 ),
                                 blockquote: TextStyle(
                                   color: Colors.grey.shade700,
@@ -323,9 +346,12 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                                 );
                               },
                             ),
-                      if (msg["similar_foods"] != null && (msg['similar_foods'] as List).isNotEmpty)
+                      if (msg["similar_foods"] != null &&
+                          (msg['similar_foods'] as List).isNotEmpty)
                         Column(
-                          crossAxisAlignment: isUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                          crossAxisAlignment: isUser
+                              ? CrossAxisAlignment.end
+                              : CrossAxisAlignment.start,
                           children: [
                             const SizedBox(height: 10),
                             const Text(
@@ -341,22 +367,27 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                               scrollDirection: Axis.horizontal,
                               child: Row(
                                 children: (msg['similar_foods'] as List)
-                                    .map((dish) => GestureDetector(
-                                          onTap: () {
-                                            final String dishId = dish["id"].toString();
+                                    .map(
+                                      (dish) => GestureDetector(
+                                        onTap: () {
+                                          final String dishId = dish["id"]
+                                              .toString();
 
-                                            print('Dish tapped: ID $dishId');
-                                            Navigator.pushNamed(
-                                              context,
-                                              AppRoutes.detail,
-                                              arguments: dishId,
-                                            );
-                                          },
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(right: 8.0),
-                                            child: buildFoodCard(dish),
+                                          print('Dish tapped: ID $dishId');
+                                          Navigator.pushNamed(
+                                            context,
+                                            AppRoutes.detail,
+                                            arguments: dishId,
+                                          );
+                                        },
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                            right: 8.0,
                                           ),
-                                        ))
+                                          child: buildFoodCard(dish),
+                                        ),
+                                      ),
+                                    )
                                     .toList(),
                               ),
                             ),
@@ -371,7 +402,9 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Align(
-                      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment: isUser
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: Container(
@@ -381,12 +414,17 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                             width: MediaQuery.of(context).size.width * 0.6,
                             height: 180,
                             fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) => Container(
-                              width: MediaQuery.of(context).size.width * 0.6,
-                              height: 180,
-                              color: Colors.grey.shade300,
-                              child: const Icon(Icons.broken_image, color: Colors.grey),
-                            ),
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.6,
+                                  height: 180,
+                                  color: Colors.grey.shade300,
+                                  child: const Icon(
+                                    Icons.broken_image,
+                                    color: Colors.grey,
+                                  ),
+                                ),
                           ),
                         ),
                       ),
@@ -485,7 +523,10 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                       children: [
                         Text(
                           "Tôi có thể giúp gì cho bạn?",
-                          style: TextStyle(color: Colors.orange.shade500, fontSize: 22),
+                          style: TextStyle(
+                            color: Colors.orange.shade500,
+                            fontSize: 22,
+                          ),
                         ),
                         const SizedBox(height: 20),
                       ],
@@ -570,7 +611,10 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                               decoration: BoxDecoration(
                                 color: Colors.black.withOpacity(0.7),
                                 shape: BoxShape.circle,
-                                border: Border.all(color: Colors.white, width: 1),
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 1,
+                                ),
                               ),
                               child: const Icon(
                                 Icons.close,
@@ -590,7 +634,11 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                   child: CircleAvatar(
                     radius: 20,
                     backgroundColor: Colors.grey.shade200,
-                    child: Icon(Icons.push_pin, color: Colors.orange.shade700, size: 18),
+                    child: Icon(
+                      Icons.push_pin,
+                      color: Colors.orange.shade700,
+                      size: 18,
+                    ),
                   ),
                 ),
 
@@ -599,14 +647,18 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                   onTap: _isLoading ? null : sendMessage,
                   child: CircleAvatar(
                     radius: 22,
-                    backgroundColor: _isLoading ? Colors.grey.shade400 : Colors.orange.shade600,
-                    child: _isLoading 
+                    backgroundColor: _isLoading
+                        ? Colors.grey.shade400
+                        : Colors.orange.shade600,
+                    child: _isLoading
                         ? SizedBox(
                             width: 16,
                             height: 16,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                Colors.white,
+                              ),
                             ),
                           )
                         : const Icon(Icons.send, color: Colors.white),

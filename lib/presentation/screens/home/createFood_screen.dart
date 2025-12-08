@@ -174,36 +174,43 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
                   CustomFormImput(
                     label: "Tên món ăn",
                     controller: _dishNameController,
+                    key: const Key('name'),
                   ),
                   SizedBox(height: 20),
                   CustomFormImput(
                     label: "Mô tả",
                     controller: _descriptionController,
+                    key: const Key('description'),
                   ),
                   SizedBox(height: 20),
                   CustomFormImput(
                     label: "Loại món ăn",
                     controller: _dishTypeController,
+                    key: const Key('type'),
                   ),
                   SizedBox(height: 20),
                   CustomFormImput(
                     label: "Khẩu phần",
                     controller: _servingSizeController,
+                    key: const Key('size'),
                   ),
                   SizedBox(height: 20),
                   CustomFormImput(
                     label: "Thời gian nấu",
                     controller: _CookingTimeController,
+                    key: const Key('cook'),
                   ),
                   SizedBox(height: 20),
                   CustomFormImput(
                     label: "Nguyên liệu",
                     controller: _ingredientController,
+                    key: const Key('ingredient'),
                   ),
                   SizedBox(height: 20),
                   CustomFormImput(
                     label: "Công thức",
                     controller: _cookingMethodController,
+                    key: const Key('method'),
                   ),
                   SizedBox(height: 20),
                   Row(
@@ -213,6 +220,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
                         child: CustomFormImput(
                           label: "Lượng calo",
                           controller: _caloriesController,
+                          key: const Key('calo'),
                         ),
                       ),
                       SizedBox(width: 10),
@@ -220,6 +228,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
                         child: CustomFormImput(
                           label: "Chất béo",
                           controller: _fatController,
+                          key: const Key('fat'),
                         ),
                       ),
                     ],
@@ -232,6 +241,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
                         child: CustomFormImput(
                           label: "Chất xơ",
                           controller: _fiberController,
+                          key: const Key('fiber'),
                         ),
                       ),
                       SizedBox(width: 10),
@@ -239,6 +249,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
                         child: CustomFormImput(
                           label: "Đường",
                           controller: _sugarController,
+                          key: const Key('sugar'),
                         ),
                       ),
                     ],
@@ -251,13 +262,15 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
                         child: CustomFormImput(
                           label: "Chất đạm",
                           controller: _proteinController,
+                          key: const Key('protein'),
                         ),
                       ),
                       SizedBox(width: 10),
                       Expanded(
                         child: CustomFormImput(
-                          label: "Hình ảnh món ăn",
+                          label: "Link hình ảnh",
                           controller: _imageLinkController,
+                          key: const Key('image'),
                         ),
                       ),
                     ],

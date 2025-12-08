@@ -5,17 +5,15 @@ import 'package:image_picker/image_picker.dart';
 import '../models/dish_model.dart';
 
 class ApiService {
-  static const String baseUrl = 'http://localhost:8000';
-      // 'https://warless-aden-atavistically.ngrok-free.dev'; // Thay đổi URL này
+  static const String baseUrl = 'https://41c0278fb333.ngrok-free.app';
+  // 'https://warless-aden-atavistically.ngrok-free.dev'; // Thay đổi URL này
 
   static Future<Map<String, dynamic>> chatbot({
     required String message,
     dynamic imageFile,
   }) async {
     final uri = Uri.parse('$baseUrl/chat_agent');
-    final body = {
-      'message': message,
-    };
+    final body = {'message': message};
     final request = http.MultipartRequest('POST', uri);
     if (imageFile != null) {
       // Read file bytes in a platform-agnostic way and attach as MultipartFile.fromBytes
@@ -161,7 +159,9 @@ class ApiService {
           }
         }
 
-        request.files.add(http.MultipartFile.fromBytes('file', bytes, filename: filename));
+        request.files.add(
+          http.MultipartFile.fromBytes('file', bytes, filename: filename),
+        );
       }
 
       final streamedResponse = await request.send().timeout(

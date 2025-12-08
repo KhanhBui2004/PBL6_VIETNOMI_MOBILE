@@ -259,7 +259,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                   onTap: () => Navigator.pushNamed(
                                     context,
                                     AppRoutes.foodsoftag,
-                                    arguments: ingredient.id,
+                                    arguments: {
+                                      'id': ingredient.id,
+                                      'name': ingredient.name,
+                                    },
                                   ),
                                   child: CategoryCard(
                                     image: Image.network(

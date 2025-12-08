@@ -118,8 +118,8 @@ class FoodService {
         "image_link": imageLink,
       };
 
-      final response = await _dio.patch(
-        "${ApiEndpoints.food}/$id",
+      final response = await _dio.post(
+        ApiEndpoints.food,
         data: data,
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
@@ -127,12 +127,12 @@ class FoodService {
       final resData = response.data;
       return {
         "code": resData['code'] ?? 200,
-        "message": resData['message'] ?? "Cập nhật món ăn thành công",
+        "message": resData['message'] ?? "Thêm món ăn thành công",
       };
     } on DioException catch (e) {
       // log lỗi chi tiết để debug
-      debugPrint("❌ Lỗi patchFood: ${e.response?.data ?? e.message}");
-      throw Exception("Lỗi cập nhật món ăn: ${e.response?.data ?? e.message}");
+      debugPrint("❌ Lỗi postFood: ${e.response?.data ?? e.message}");
+      throw Exception("Lỗi thêm món ăn: ${e.response?.data ?? e.message}");
     }
   }
 

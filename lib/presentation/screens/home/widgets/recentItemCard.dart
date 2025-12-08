@@ -33,38 +33,38 @@ class RecentItemCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  Text("Cafe"),
-                  SizedBox(width: 5),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 5.0),
-                    child: Text(
-                      ".",
-                      style: TextStyle(
-                        color: AppColors.orange,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 5),
-                  Text("Western Food"),
-                  SizedBox(width: 20),
-                ],
-              ),
-              Row(
-                children: [
-                  Image.asset(
-                    Helper.getAssetName("star_filled.png", "virtual"),
-                    height: 16,
-                  ),
-                  SizedBox(width: 5),
-                  Text("4.9", style: TextStyle(color: AppColors.orange)),
-                  SizedBox(width: 10),
-                  Text('(124) Ratings'),
-                ],
-              ),
+              // const SizedBox(height: 4),
+              // Row(
+              //   children: [
+              //     Text("Cafe"),
+              //     SizedBox(width: 5),
+              //     Padding(
+              //       padding: const EdgeInsets.only(bottom: 5.0),
+              //       child: Text(
+              //         ".",
+              //         style: TextStyle(
+              //           color: AppColors.orange,
+              //           fontWeight: FontWeight.w900,
+              //         ),
+              //       ),
+              //     ),
+              //     SizedBox(width: 5),
+              //     Text("Western Food"),
+              //     SizedBox(width: 20),
+              //   ],
+              // ),
+              // Row(
+              //   children: [
+              //     Image.asset(
+              //       Helper.getAssetName("star_filled.png", "virtual"),
+              //       height: 16,
+              //     ),
+              //     SizedBox(width: 5),
+              //     Text("4.9", style: TextStyle(color: AppColors.orange)),
+              //     SizedBox(width: 10),
+              //     Text('(124) Ratings'),
+              //   ],
+              // ),
             ],
           ),
         ),

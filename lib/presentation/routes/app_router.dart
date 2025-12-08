@@ -13,14 +13,11 @@ import 'package:pbl6_vietnomi_mobile/presentation/screens/img_inference_screen.d
 import 'package:pbl6_vietnomi_mobile/presentation/screens/intro/intro_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/menu/dessert_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/menu/menu_screen.dart';
-import 'package:pbl6_vietnomi_mobile/presentation/screens/more/more_screen.dart';
-import 'package:pbl6_vietnomi_mobile/presentation/screens/more/notification/notification_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/favorite/favorite_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/spash/spashScreen.dart';
 import '../screens/profile/profile_screen.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/home/home_screen.dart';
-import '../screens/more/payment/payment_screen.dart';
 import 'app_routes.dart';
 
 class AppRouter {
@@ -36,14 +33,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const SplashScreen());
       case AppRoutes.profile:
         return MaterialPageRoute(builder: (_) => const ProfileScreen());
-      case AppRoutes.payment:
-        return MaterialPageRoute(builder: (_) => const PaymentScreen());
       case AppRoutes.offer:
         return MaterialPageRoute(builder: (_) => const FavoriteScreen());
-      case AppRoutes.notification:
-        return MaterialPageRoute(builder: (_) => const NotificationScreen());
-      case AppRoutes.more:
-        return MaterialPageRoute(builder: (_) => const MoreScreen());
       case AppRoutes.intro:
         return MaterialPageRoute(builder: (_) => const IntroScreen());
       case AppRoutes.newPw:
@@ -59,8 +50,12 @@ class AppRouter {
       case AppRoutes.allfood:
         return MaterialPageRoute(builder: (_) => const ViewAllFoodScreen());
       case AppRoutes.foodsoftag:
-        final id = settings.arguments as int;
-        return MaterialPageRoute(builder: (_) => FoodsOfTagScreen(tagId: id));
+        final args = settings.arguments as Map<String, dynamic>;
+        final id = args['id'] as int;
+        final tagName = args['name'] as String;
+        return MaterialPageRoute(
+          builder: (_) => FoodsOfTagScreen(tagId: id, tagName: tagName),
+        );
       case AppRoutes.patchfood:
         return MaterialPageRoute(builder: (_) => const CreatefoodScreen());
       case AppRoutes.chatbot:

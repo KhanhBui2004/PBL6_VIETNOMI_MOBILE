@@ -6,9 +6,6 @@ class AppRoutes {
   static const menu = '/menu';
   static const offer = '/offer';
   static const profile = '/profile';
-  static const more = '/more';
-  static const payment = '/payment';
-  static const notification = '/notification';
   static const intro = '/intro';
   static const newPw = '/newPw';
   static const forgetPw = '/forgetPw';

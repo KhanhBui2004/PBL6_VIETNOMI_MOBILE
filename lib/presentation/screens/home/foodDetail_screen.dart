@@ -549,7 +549,10 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                                                 Navigator.pushNamed(
                                                   context,
                                                   AppRoutes.foodsoftag,
-                                                  arguments: tag.id,
+                                                  arguments: {
+                                                    'id': tag.id,
+                                                    'name': tag.name,
+                                                  },
                                                 );
                                               },
                                               child: Container(

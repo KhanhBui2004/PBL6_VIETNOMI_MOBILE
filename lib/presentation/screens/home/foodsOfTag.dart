@@ -7,9 +7,14 @@ import 'package:pbl6_vietnomi_mobile/presentation/routes/app_routes.dart';
 import 'widgets/buildPagination.dart';
 
 class FoodsOfTagScreen extends StatefulWidget {
-  const FoodsOfTagScreen({super.key, required this.tagId});
+  const FoodsOfTagScreen({
+    super.key,
+    required this.tagId,
+    required this.tagName,
+  });
 
   final int tagId;
+  final String tagName;
 
   @override
   State<FoodsOfTagScreen> createState() => _FoodsOfTagScreenState();
@@ -64,7 +69,7 @@ class _FoodsOfTagScreenState extends State<FoodsOfTagScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Món ăn"),
+        title: Text("Món ăn liên quan đến ${widget.tagName}"),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {

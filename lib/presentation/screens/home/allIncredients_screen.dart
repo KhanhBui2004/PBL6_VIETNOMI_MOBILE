@@ -94,11 +94,21 @@ class _ViewAllIngredientScreenState extends State<AllIngredientsScreen> {
                           horizontal: 16,
                           vertical: 8,
                         ),
-                        child: RecentItemCard(
-                          name: ingredient.name,
-                          image: Image.network(
-                            ingredient.imageUrl,
-                            fit: BoxFit.cover,
+                        child: GestureDetector(
+                          onTap: () => Navigator.pushNamed(
+                            context,
+                            AppRoutes.foodsoftag,
+                            arguments: {
+                              'id': ingredient.id,
+                              'name': ingredient.name,
+                            },
+                          ),
+                          child: RecentItemCard(
+                            name: ingredient.name,
+                            image: Image.network(
+                              ingredient.imageUrl,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                       );
