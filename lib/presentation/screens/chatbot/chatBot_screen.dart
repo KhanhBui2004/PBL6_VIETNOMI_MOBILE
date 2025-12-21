@@ -5,6 +5,7 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/routes/app_routes.dart';
 import 'dart:typed_data';
+// import 'package:url_launcher/url_launcher.dart';
 
 import '../../../services/api_service.dart';
 
@@ -23,6 +24,29 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
   bool _isLoading = false;
   Uint8List? _pinnedImageBytes;
   String? _pinnedImageName;
+
+  // Future<void> _openLink(String? href) async {
+  //   if (href == null) return;
+
+  //   final uri = Uri.tryParse(href);
+  //   if (uri == null) {
+  //     ScaffoldMessenger.of(
+  //       context,
+  //     ).showSnackBar(const SnackBar(content: Text('Link không hợp lệ')));
+  //     return;
+  //   }
+
+  //   if (await canLaunchUrl(uri)) {
+  //     await launchUrl(
+  //       uri,
+  //       mode: LaunchMode.externalApplication, // mở browser ngoài
+  //     );
+  //   } else {
+  //     ScaffoldMessenger.of(
+  //       context,
+  //     ).showSnackBar(SnackBar(content: Text('Không thể mở link: $href')));
+  //   }
+  // }
 
   void sendMessage() async {
     final userText = _controller.text.trim();
@@ -45,9 +69,6 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
 
       _messages.add(userMsg);
       _isLoading = true;
-
-      _pinnedImageBytes = null;
-      _pinnedImageName = null;
     });
 
     _controller.clear();
@@ -67,6 +88,11 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
           "is_user": false,
         });
         _isLoading = false;
+      });
+
+      setState(() {
+        _pinnedImageBytes = null;
+        _pinnedImageName = null;
       });
       // Tự động scroll xuống cuối
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
@@ -344,6 +370,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                                     duration: const Duration(seconds: 2),
                                   ),
                                 );
+                                // _openLink(href);
                               },
                             ),
                       if (msg["similar_foods"] != null &&

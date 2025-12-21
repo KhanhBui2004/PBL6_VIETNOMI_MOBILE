@@ -116,12 +116,12 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
 
     final now = DateTime.now();
 
-    // Extract ingredients from detection results với confidence > 0.7 và update last seen time
+    // Extract ingredients from detection results với confidence > 0.6 và update last seen time
     final currentDetectedIngredients = <String>[];
 
     for (var result in results) {
-      // Chỉ lấy những detection có confidence > 0.7
-      if (result.confidence > 0.7) {
+      // Chỉ lấy những detection có confidence > 0.6
+      if (result.confidence > 0.6) {
         final originalClassName = result.className;
         final normalizedIngredient = DishService.normalizeIngredientName(
           originalClassName,

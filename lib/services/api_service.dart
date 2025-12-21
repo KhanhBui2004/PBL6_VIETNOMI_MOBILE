@@ -5,8 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import '../models/dish_model.dart';
 
 class ApiService {
-  static const String baseUrl = 'https://41c0278fb333.ngrok-free.app';
-  // 'https://warless-aden-atavistically.ngrok-free.dev'; // Thay đổi URL này
+  static const String baseUrl = 'https://warless-aden-atavistically.ngrok-free.dev';
 
   static Future<Map<String, dynamic>> chatbot({
     required String message,
