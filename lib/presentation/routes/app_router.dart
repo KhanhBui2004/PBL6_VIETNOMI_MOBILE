@@ -9,6 +9,7 @@ import 'package:pbl6_vietnomi_mobile/presentation/screens/home/foodDetail_screen
 import 'package:pbl6_vietnomi_mobile/presentation/screens/home/foodsOfTag.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/home/viewAllFood_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/camera_inference_screen.dart';
+import 'package:pbl6_vietnomi_mobile/presentation/screens/home/viewAllMyFoods.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/img_inference_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/intro/intro_screen.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/screens/menu/dessert_screen.dart';
@@ -49,6 +50,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const MenuScreen());
       case AppRoutes.allfood:
         return MaterialPageRoute(builder: (_) => const ViewAllFoodScreen());
+      case AppRoutes.allmyfood:
+        return MaterialPageRoute(builder: (_) => const ViewAllMyFoodScreen());
       case AppRoutes.foodsoftag:
         final args = settings.arguments as Map<String, dynamic>;
         final id = args['id'] as int;

@@ -25,8 +25,6 @@ class IngredientService {
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
 
-      debugPrint('Response data: ${response.data}');
-
       try {
         final List<dynamic> ingredientList = (response.data['data'] as List)
             .map((json) => Ingredient.fromJson(json))
@@ -54,17 +52,14 @@ class IngredientService {
 
       final response = await _dio.get(
         "${ApiEndpoints.foodtag}/food/$foodId",
-        // queryParameters: {'id': foodId},
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
 
       final data = response.data;
-      debugPrint("getTagsByFoodId response: $data");
 
       if (data['code'] == 200 && data['data'] != null) {
         final List<dynamic> list = data['data'];
 
-        // Trả về danh sách TagModel
         return list.map((item) => Tag.fromJson(item['tag'])).toList();
       } else {
         throw Exception("Invalid response: ${data['message']}");

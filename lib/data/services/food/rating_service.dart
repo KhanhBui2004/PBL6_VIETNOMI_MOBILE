@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../../core/constants/api_endpoints.dart';
@@ -22,7 +21,6 @@ class RatingService {
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
       final data = response.data;
-      print(data['message']);
       return {'code': data['code'], 'message': data['message']};
     } on DioException catch (e) {
       throw Exception("Lỗi rating: ${e.message}");
@@ -40,11 +38,9 @@ class RatingService {
       final response = await _dio.patch(
         "${ApiEndpoints.rating}/$rateId",
         data: {'user_id': userId, 'food_id': foodId, 'rating': rate},
-        // queryParameters: {'id': rateId},
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
       final data = response.data;
-      print(data['data']);
       return {'code': data['code'], 'message': data['message']};
     } on DioException catch (e) {
       throw Exception("Lỗi rating: ${e.message}");
@@ -53,7 +49,6 @@ class RatingService {
 
   Future<double> getAverRating(int foodId) async {
     try {
-      print("averate foodid: $foodId");
       final token = await _secureStorage.read(key: "accessToken");
       final response = await _dio.get(
         "${ApiEndpoints.rating}/average",
@@ -63,7 +58,6 @@ class RatingService {
       final data = response.data;
       final avgStr = data['data']['averageRating'];
       final avg = double.tryParse(avgStr.toString()) ?? 0.0;
-      debugPrint("average: ${data['data']}");
       return avg;
     } on DioException catch (e) {
       throw Exception("Error get averate rating: ${e.message}");
@@ -80,9 +74,6 @@ class RatingService {
       );
       final data = response.data;
 
-      debugPrint("getRating response: $data");
-
-      // Nếu không có dữ liệu => return null
       if (data['data'] == null || (data['data'] as List).isEmpty) {
         return {'rating': null, 'rateId': null};
       }
@@ -104,9 +95,6 @@ class RatingService {
       );
       final data = response.data;
 
-      debugPrint("getCountRating response: $data");
-
-      // Nếu không có dữ liệu => return null
       if (data['code'] == 200) {
         return data['data'];
       }

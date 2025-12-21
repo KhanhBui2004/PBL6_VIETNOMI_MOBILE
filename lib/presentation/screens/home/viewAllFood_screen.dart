@@ -69,7 +69,6 @@ class _ViewAllFoodScreenState extends State<ViewAllFoodScreen> {
         ),
       ),
 
-      // 📋 Nội dung chính: searchbar + danh sách
       body: Column(
         children: [
           Padding(
@@ -111,7 +110,6 @@ class _ViewAllFoodScreenState extends State<ViewAllFoodScreen> {
         ],
       ),
 
-      // 📌 Pagination cố định ở dưới cùng
       bottomNavigationBar: PaginationWidget(
         currentPage: _currentPage,
         totalPages: _totalPages,
@@ -126,14 +124,12 @@ class _ViewAllFoodScreenState extends State<ViewAllFoodScreen> {
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
-        // onTap: () => _showDishDetails(dish),
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(12.0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Dish image
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: Container(
@@ -162,12 +158,10 @@ class _ViewAllFoodScreenState extends State<ViewAllFoodScreen> {
 
               const SizedBox(width: 12),
 
-              // Dish info
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Dish name
                     Text(
                       dish.dishName,
                       style: const TextStyle(
@@ -180,7 +174,6 @@ class _ViewAllFoodScreenState extends State<ViewAllFoodScreen> {
 
                     const SizedBox(height: 4),
 
-                    // Description
                     Text(
                       dish.description,
                       style: TextStyle(color: Colors.grey[600], fontSize: 14),
@@ -190,10 +183,8 @@ class _ViewAllFoodScreenState extends State<ViewAllFoodScreen> {
 
                     const SizedBox(height: 8),
 
-                    // Additional info row
                     Row(
                       children: [
-                        // Cooking time
                         ...[
                           Icon(
                             Icons.access_time,
@@ -211,7 +202,6 @@ class _ViewAllFoodScreenState extends State<ViewAllFoodScreen> {
                           const SizedBox(width: 12),
                         ],
 
-                        // Serving size
                         ...[
                           Icon(Icons.people, size: 14, color: Colors.grey[600]),
                           const SizedBox(width: 4),

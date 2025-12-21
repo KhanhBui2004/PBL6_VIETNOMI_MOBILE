@@ -22,7 +22,6 @@ class CommentService {
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
       final data = response.data;
-      print("postComment: $data");
       return {'code': data['code'], 'message': data['message']};
     } on DioException catch (e) {
       throw Exception("Lỗi comment: ${e.message}");
@@ -42,9 +41,6 @@ class CommentService {
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
 
-      print('Response data: ${response.data}');
-
-      // ✅ kiểm tra code trả về từ server
       if (response.data['code'] != 200 || response.data['data'] == null) {
         return {"comments": <Comment>[], "totalPages": 1};
       }

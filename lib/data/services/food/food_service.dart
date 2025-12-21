@@ -130,7 +130,6 @@ class FoodService {
         "message": resData['message'] ?? "Thêm món ăn thành công",
       };
     } on DioException catch (e) {
-      // log lỗi chi tiết để debug
       debugPrint("❌ Lỗi postFood: ${e.response?.data ?? e.message}");
       throw Exception("Lỗi thêm món ăn: ${e.response?.data ?? e.message}");
     }
@@ -156,7 +155,6 @@ class FoodService {
       );
 
       final data = response.data;
-      debugPrint("get my foods: $data");
 
       final List<Food> myfoods = (data['data'] as List)
           .map((json) => Food.fromJson(json))

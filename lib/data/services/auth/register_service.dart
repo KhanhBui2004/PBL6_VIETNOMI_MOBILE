@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 
 import '../../../core/constants/api_endpoints.dart';
-import '../../models/register_model.dart';
 
 class RegisterService {
   final Dio _dio = Dio();

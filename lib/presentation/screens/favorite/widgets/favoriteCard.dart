@@ -58,7 +58,7 @@ class Favoritecard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Text(" Western Food"),
+                // Text(" Western Food"),
               ],
             ),
           ),

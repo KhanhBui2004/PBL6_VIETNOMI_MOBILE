@@ -18,4 +18,5 @@ class AppRoutes {
   static const patchfood = '/Newfood';
   static const foodsoftag = '/foodsot';
   static const chatbot = '/chatbot';
+  static const allmyfood = 'allmyfood';
 }

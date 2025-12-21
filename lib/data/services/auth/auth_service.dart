@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../../core/constants/api_endpoints.dart';
 import '../../models/user_model.dart';
 
-// Khai báo storage toàn cục
 final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
 
 class AuthService {
@@ -18,7 +18,6 @@ class AuthService {
         ApiEndpoints.login,
         data: {'username': username, 'password': password},
       );
-      print('Response data: ${response.data}');
 
       try {
         final userData = response.data['data'] ?? {};
@@ -35,7 +34,6 @@ class AuthService {
           'image': userData['avatar_url'] ?? '',
         });
 
-        // ✅ Lưu token vào storage
         await _secureStorage.write(key: "accessToken", value: user.accessToken);
         await _secureStorage.write(
           key: "refreshToken",
@@ -48,8 +46,8 @@ class AuthService {
 
         return user;
       } catch (e) {
-        print('Lỗi khi xử lý dữ liệu phản hồi: $e');
-        print('Chi tiết response: ${response.data}');
+        debugPrint('Lỗi khi xử lý dữ liệu phản hồi: $e');
+        debugPrint('Chi tiết response: ${response.data}');
         rethrow;
       }
     } on DioException catch (e) {
@@ -83,7 +81,6 @@ class AuthService {
         'role': "USER",
       };
 
-      // chỉ thêm password nếu người dùng nhập
       if (password.isNotEmpty) {
         datarq['password'] = password;
       }

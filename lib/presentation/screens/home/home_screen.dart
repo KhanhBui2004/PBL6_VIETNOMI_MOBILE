@@ -136,7 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint("Lỗi lấy món ăn của tôi (home): $e");
+      debugPrint("Lỗi lấy món ăn của tôi: $e");
       setState(() {
         _isLoading = false;
       });
@@ -441,7 +441,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       "Món ăn của tôi",
                       style: Helper.getTheme(context).headlineMedium,
                     ),
-                    TextButton(onPressed: () {}, child: const Text("Tất cả")),
+                    TextButton(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, AppRoutes.allmyfood),
+                      child: const Text("Tất cả"),
+                    ),
                   ],
                 ),
               ),

@@ -10,7 +10,6 @@ class ForgotpwService {
         ApiEndpoints.fgPW,
         data: {'email': email},
       );
-      print("response data: ${response.data}");
 
       return response.data['message'];
     } on DioException catch (e) {
@@ -28,7 +27,6 @@ class VerifyOTPService {
         ApiEndpoints.verifyOTP,
         data: {'email': email, 'OTP': otp},
       );
-      print("response data: ${response.data}");
 
       return {
         'code': response.data['code'],
@@ -49,7 +47,6 @@ class ResetPw {
         ApiEndpoints.rsPW,
         data: {'email': email, 'newPassword': newpw},
       );
-      print("response data: ${response.data}");
 
       return {
         'code': response.data['code'],

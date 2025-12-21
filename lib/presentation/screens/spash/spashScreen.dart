@@ -19,29 +19,22 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
-    // _timer = Timer(Duration(milliseconds: 4000), () {
-    //   Navigator.of(context).pushReplacementNamed(AppRoutes.login);
-    // });
     super.initState();
     _checkLoginStatus();
   }
 
   Future<void> _checkLoginStatus() async {
-    // Đợi 2–3 giây cho hiệu ứng splash
     await Future.delayed(const Duration(seconds: 3));
 
-    // Kiểm tra token trong secure storage
     final token = await _secureStorage.read(key: 'accessToken');
 
     debugPrint("token $token");
 
-    if (!mounted) return; // tránh lỗi nếu widget bị dispose sớm
+    if (!mounted) return;
 
     if (token != null && token.isNotEmpty) {
-      // 👉 Người dùng đã đăng nhập => chuyển sang trang Home
       Navigator.of(context).pushReplacementNamed(AppRoutes.home);
     } else {
-      // 👉 Chưa đăng nhập => chuyển sang trang Login
       Navigator.of(context).pushReplacementNamed(AppRoutes.login);
     }
   }
@@ -49,12 +42,12 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
+      body: SizedBox(
         width: Helper.getScreenWidth(context),
         height: Helper.getScreenHeight(context),
         child: Stack(
           children: [
-            Container(
+            SizedBox(
               height: double.infinity,
               width: double.infinity,
               child: Image.asset(

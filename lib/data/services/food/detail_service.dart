@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/foodDetail_model.dart';
 
@@ -17,9 +18,6 @@ class FoodDetailService {
         "${ApiEndpoints.food}/$id",
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
-
-      print('Response data: ${response.data}');
-
       try {
         final data = response.data;
 
@@ -48,7 +46,7 @@ class FoodDetailService {
         throw Exception("Lỗi khi lấy thông tin món ăn: ${response.statusCode}");
       }
     } on DioException catch (e) {
-      print("API error: ${e.response?.statusCode} - ${e.response?.data}");
+      debugPrint("API error: ${e.response?.statusCode} - ${e.response?.data}");
       throw Exception("Lỗi network: ${e.message}");
     } catch (e) {
       throw Exception("Lỗi không xác định: ${e.toString()}");
