@@ -3,13 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/widgets/dishList_widget.dart';
-import '../../models/model_type.dart';
-import '../../models/slider_type.dart';
-import '../../models/dish_model.dart';
 import '../../services/model_manager.dart';
-import '../../services/dish_service.dart';
 import '../../services/api_service.dart';
-import '../widgets/dual_dish_list_widget.dart';
 import 'package:pbl6_vietnomi_mobile/presentation/routes/app_routes.dart';
 
 class ImgInferenceScreen extends StatefulWidget {
@@ -18,9 +13,6 @@ class ImgInferenceScreen extends StatefulWidget {
   @override
   State<ImgInferenceScreen> createState() => _ImgInferenceScreenState();
 }
-
-// Giao diện này sẽ cho người dùng chọn ảnh từ thư viện hoặc chụp ảnh mới
-// Sau đó hiển thị ảnh đã chọn và nút "Phân tích ảnh" để call api getRecommendationsByImage chứ không phân tích ảnh ở giao diện
 class _ImgInferenceScreenState extends State<ImgInferenceScreen> {
   File? _selectedImage;
   bool _isLoading = false;
@@ -68,7 +60,7 @@ class _ImgInferenceScreenState extends State<ImgInferenceScreen> {
         _recommendationFoods = apiResponse['recommendation_foods'] ?? [];
       });
     } catch (e) {
-      print('Error during image analysis: $e');
+      debugPrint('Error during image analysis: $e');
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Lỗi khi phân tích ảnh: $e')));

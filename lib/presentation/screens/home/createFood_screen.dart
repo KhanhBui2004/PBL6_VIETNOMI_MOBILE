@@ -27,7 +27,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _dishTypeController = TextEditingController();
   final TextEditingController _servingSizeController = TextEditingController();
-  final TextEditingController _CookingTimeController = TextEditingController();
+  final TextEditingController _cookingTimeController = TextEditingController();
   final TextEditingController _ingredientController = TextEditingController();
   final TextEditingController _cookingMethodController =
       TextEditingController();
@@ -62,7 +62,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
         _descriptionController.text.isEmpty ||
         _dishTypeController.text.isEmpty ||
         _servingSizeController.text.isEmpty ||
-        _CookingTimeController.text.isEmpty ||
+        _cookingTimeController.text.isEmpty ||
         _ingredientController.text.isEmpty ||
         _cookingMethodController.text.isEmpty ||
         _caloriesController.text.isEmpty ||
@@ -94,7 +94,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
         description: _descriptionController.text.trim(),
         dishType: _dishTypeController.text.trim(),
         servingSize: _servingSizeController.text.trim(),
-        cookingTime: _CookingTimeController.text.trim(),
+        cookingTime: _cookingTimeController.text.trim(),
         ingredients: _ingredientController.text.trim(),
         cookingMethod: _cookingMethodController.text.trim(),
         calories: int.tryParse(_caloriesController.text.trim()) ?? 0,
@@ -119,7 +119,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
       _descriptionController.clear();
       _dishTypeController.clear();
       _servingSizeController.clear();
-      _CookingTimeController.clear();
+      _cookingTimeController.clear();
       _ingredientController.clear();
       _cookingMethodController.clear();
       _caloriesController.clear();
@@ -129,7 +129,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
       _proteinController.clear();
       _imageLinkController.clear();
     } catch (e) {
-      Navigator.of(context).pop(); // ẩn loading nếu lỗi
+      Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text("Lỗi khi cập nhật món ăn: $e"),
@@ -197,7 +197,7 @@ class _CreateFoodScreenState extends State<CreatefoodScreen> {
                   SizedBox(height: 20),
                   CustomFormImput(
                     label: "Thời gian nấu",
-                    controller: _CookingTimeController,
+                    controller: _cookingTimeController,
                     key: const Key('cook'),
                   ),
                   SizedBox(height: 20),
@@ -300,15 +300,12 @@ class CustomFormImput extends StatelessWidget {
   const CustomFormImput({
     super.key,
     required String label,
-    // required String value,
     this.controller,
     bool isPassword = false,
   }) : _label = label,
-       //  _value = value,
        _isPassword = isPassword;
 
   final String _label;
-  // final String _value;
   final bool _isPassword;
   final TextEditingController? controller;
 

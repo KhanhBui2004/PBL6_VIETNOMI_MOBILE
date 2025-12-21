@@ -49,7 +49,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
         _searchQuery = query ?? "";
       });
     } catch (e) {
-      print("Error: $e");
+      debugPrint("Error: $e");
     } finally {
       setState(() => _isLoading = false);
     }
@@ -68,7 +68,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
       final result = await _ratingService.getAverRating(foodId);
       return result;
     } catch (e) {
-      print("Error get Rating $e");
+      debugPrint("Error get Rating $e");
       return 0;
     }
   }
@@ -111,7 +111,6 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
               else if (_foods.isNotEmpty)
                 Column(
                   children: [
-                    // Spread list of food widgets into the children list
                     ..._foods.map((food) {
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -147,9 +146,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                           ),
                         ),
                       );
-                    }).toList(),
+                    }),
 
-                    // Conditional pagination (inside the same list)
                     if (_totalPages > 1)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 16),

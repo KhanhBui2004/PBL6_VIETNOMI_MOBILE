@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart' hide SearchBar;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:pbl6_vietnomi_mobile/core/widgets/searchBar.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/food_model.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/ingredient_model.dart';
 import 'package:pbl6_vietnomi_mobile/data/models/user_model.dart';

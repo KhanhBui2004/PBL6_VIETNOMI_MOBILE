@@ -290,7 +290,7 @@ class DishListWidget extends StatelessWidget {
                             Icon(Icons.star, size: 12, color: Colors.blue[800]),
                             const SizedBox(width: 2),
                             Text(
-                              '${dish.score!.toStringAsFixed(1)}',
+                              dish.score!.toStringAsFixed(1),
                               style: TextStyle(
                                 fontSize: 10,
                                 color: Colors.blue[800],
@@ -310,8 +310,4 @@ class DishListWidget extends StatelessWidget {
     );
   }
 
-  void _showDishDetails(DishModel dish) {
-    // TODO: Implement dish details dialog or navigation
-    debugPrint('Show details for: ${dish.name}');
-  }
 }

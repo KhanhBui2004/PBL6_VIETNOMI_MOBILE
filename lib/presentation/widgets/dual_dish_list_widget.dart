@@ -300,9 +300,4 @@ class DualDishListWidget extends StatelessWidget {
       ),
     );
   }
-
-  void _showDishDetails(DishModel dish) {
-    // TODO: Implement dish details dialog or navigation
-    debugPrint('Show details for: ${dish.name}');
-  }
 }

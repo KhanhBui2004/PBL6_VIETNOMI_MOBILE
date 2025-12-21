@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pbl6_vietnomi_mobile/core/constants/app_colors.dart';
 import 'package:pbl6_vietnomi_mobile/utils/helper.dart';
 
 class NavBarItem extends StatelessWidget {
@@ -33,13 +32,8 @@ class NavBarItem extends StatelessWidget {
             isActive
                 ? Helper.getAssetName(activeIcon, "virtual")
                 : Helper.getAssetName(icon, "virtual"),
-            // width: 25,
-            // height: 25,
           ),
-          // Text(
-          //   label,
-          //   style: TextStyle(color: isActive ? AppColors.orange : Colors.black),
-          // ),
+
         ],
       ),
     );

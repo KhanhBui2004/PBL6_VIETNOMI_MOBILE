@@ -21,7 +21,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   User? _user;
   bool _isLoading = true;
 
-  AuthService profile = new AuthService();
+  AuthService profile = AuthService();
 
   final TextEditingController _firstNameController = TextEditingController();
   final TextEditingController _lastNameController = TextEditingController();
@@ -56,7 +56,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _patchUser() async {
     final username = _usernameController.text.trim();
     final password = _passwordController.text.trim();
-    final cfpassword = _cfpasswordController.text.trim();
     final firstName = _firstNameController.text.trim();
     final lastName = _lastNameController.text.trim();
     final email = _emailController.text.trim();
@@ -104,17 +103,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
           lastName: lastName,
           username: username,
           email: email,
-          image: avtUrl ?? _user!.image,
+          image: avtUrl,
           accessToken: _user!.accessToken,
           refreshToken: _user!.refreshToken,
         );
 
-        // Cập nhật state
         setState(() {
           _user = updatedUser;
         });
 
-        // ✅ Ghi lại vào SecureStorage
         await _secureStorage.write(
           key: "user",
           value: jsonEncode(updatedUser.toJson()),
@@ -139,6 +136,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  @override
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
@@ -148,7 +146,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: Container(
+        child: SizedBox(
           height: Helper.getScreenHeight(context),
           width: Helper.getScreenWidth(context),
           child: SingleChildScrollView(
@@ -171,7 +169,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ClipOval(
                     child: Stack(
                       children: [
-                        Container(
+                        SizedBox(
                           height: 80,
                           width: 80,
                           child: user.image.isNotEmpty
@@ -264,19 +262,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
 }
 
 class CustomFormImput extends StatelessWidget {
-  CustomFormImput({
-    Key? key,
+  const CustomFormImput({
+    super.key,
     required String label,
-    // required String value,
     this.controller,
     bool isPassword = false,
   }) : _label = label,
-       //  _value = value,
-       _isPassword = isPassword,
-       super(key: key);
+       _isPassword = isPassword;
 
   final String _label;
-  // final String _value;
   final bool _isPassword;
   final TextEditingController? controller;
 
@@ -298,7 +292,6 @@ class CustomFormImput extends StatelessWidget {
           contentPadding: const EdgeInsets.only(top: 10, bottom: 10),
         ),
         obscureText: _isPassword,
-        // initialValue: _value,
         style: TextStyle(fontSize: 14),
       ),
     );

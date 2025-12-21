@@ -86,7 +86,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
         _isFoodLoading = false;
       });
     } catch (e) {
-      print("Error loading food detail: $e");
+      debugPrint("Error loading food detail: $e");
       setState(() => _isFoodLoading = false);
     }
   }
@@ -131,7 +131,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
         _rateId = result['rateId'] as int?;
       });
     } catch (e) {
-      print("Error get Rating $e");
+      debugPrint("Error get Rating $e");
     }
   }
 
@@ -145,11 +145,10 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
 
     try {
       final result = await _ratingService.patchRate(
-        int.parse(_userId!), // ép kiểu string -> int
+        int.parse(_userId!),
         int.parse(widget.foodId),
         rate.toInt(),
         _rateId!,
-        // API của bạn dùng int
       );
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -167,7 +166,6 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
   Future<void> _getAverRating() async {
     try {
       final result = await _ratingService.getAverRating(
-        // int.parse(_userId!),
         int.parse(widget.foodId),
       );
 
@@ -175,7 +173,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
         _averRating = result;
       });
     } catch (e) {
-      print("Error get Rating $e");
+      debugPrint("Error get Rating $e");
     }
   }
 
@@ -201,9 +199,9 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
     }
     try {
       final result = await _commentService.postComment(
-        int.parse(_userId!), // ép kiểu string -> int
+        int.parse(_userId!),
         int.parse(widget.foodId),
-        content, // API của bạn dùng int
+        content,
       );
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -211,7 +209,6 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
       );
       _commentController.clear();
 
-      // 🔥 gọi lại API để refresh danh sách
       await _loadComments(page: 1);
     } catch (e) {
       ScaffoldMessenger.of(
@@ -234,7 +231,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
         _currentPage = page;
       });
     } catch (e) {
-      print("Error loading comments: $e");
+      debugPrint("Error loading comments: $e");
     }
   }
 
